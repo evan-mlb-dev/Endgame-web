@@ -162,20 +162,31 @@
       margin-right: 10px;
     }
 
-    &:hover {
-      transform: translateY(-2px);
-      background-color: #fff;
-      box-shadow:
-        0 8px 0 var(--text-main),
-        0 12px 20px rgb(0 0 0 / 50%),
-        0 0 20px var(--btn-toplay-glow-hover);
-    }
+  }
 
-    &:active {
-      transform: translateY(4px);
-      box-shadow:
-        0 2px 0 var(--text-main),
-        0 4px 8px rgb(0 0 0 / 40%);
-    }
+  position: relative;
+
+  .google-btn-overlay {
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    overflow: hidden;
+
+    width: 80%;
+    height: 40px;
+
+    opacity: 0.01;
+  }
+
+  &:hover .custom-google-btn {
+    transform: translateY(-2px);
+    background-color: #fff;
+    box-shadow:
+      0 8px 0 var(--text-main),
+      0 12px 20px rgb(0 0 0 / 50%),
+      0 0 20px var(--btn-toplay-glow-hover);
   }
 }

@@ -1,7 +1,5 @@
 @use "@angular/material" as mat;
 
-@import "https://fonts.googleapis.com/css2?family=Orbitron:wght@800&family=Rubik+Mono+One&display=swap";
-
 :root {
   /* Main colors */
   --primary-color: #ff2e63;
@@ -246,5 +244,41 @@ a {
     --btn-border-color: #00573c;
     --btn-glow-color: rgb(0 223 154 / 30%);
     --btn-glow-hover: rgb(0 223 154 / 60%);
+  }
+}
+
+/* Transitions globales View Transitions API */
+::view-transition-group(*) {
+  animation-duration: 0.45s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-old(*):only-child {
+  animation: 0.3s ease-out both vt-card-out;
+}
+
+::view-transition-new(*):only-child {
+  animation: 0.35s ease-out 0.1s both vt-card-in;
+}
+
+@keyframes vt-card-out {
+  to {
+    transform: scale(0.85);
+    opacity: 0;
+  }
+}
+
+@keyframes vt-card-in {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }

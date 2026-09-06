@@ -44,19 +44,12 @@ export class Dashboard implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
+    this.subCounts = this.userGameService.gameCounts$.subscribe((counts) => {
+      this.gameCounts = counts;
+    });
+
     if (this.authService.isSessionValid()) {
       this.userGameService.refreshGameCounts();
-      this.subCounts = this.userGameService.gameCounts$.subscribe((counts) => {
-        this.gameCounts = counts;
-      });
-    } else {
-      this.gameCounts = {
-        TO_PLAY: 0,
-        PLAYING: 0,
-        COMPLETED: 0,
-        DROPPED: 0,
-        ON_HOLD: 0,
-      };
     }
 
     this.subAnimation = this.userGameService.animatedStatus$.subscribe(

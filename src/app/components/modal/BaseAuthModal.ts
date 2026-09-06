@@ -1,10 +1,12 @@
 import {
   AfterViewInit,
   Directive,
+  ElementRef,
   EventEmitter,
   inject,
   NgZone,
   Output,
+  ViewChild,
 } from '@angular/core';
 import { MatDialogRef } from '@angular/material/dialog';
 import { environment } from '../../../environments/environment';
@@ -19,7 +21,7 @@ export abstract class BaseAuthModal<T> implements AfterViewInit {
   protected authService = inject(AuthService);
   protected dialogRef = inject(MatDialogRef<T>);
   protected ngZone = inject(NgZone);
-  private static isGoogleInitialized = false;
+  @ViewChild('googleBtn') protected googleBtn?: ElementRef<HTMLElement>;
 
   public errorMessage: string | null = null;
   protected readonly googleClientId = environment['google.client.id'];
@@ -33,34 +35,22 @@ export abstract class BaseAuthModal<T> implements AfterViewInit {
   }
 
   protected initGoogleButton(): void {
-    if (typeof google !== 'undefined' && google.accounts) {
-      if (!BaseAuthModal.isGoogleInitialized) {
-        google.accounts.id.initialize({
-          client_id: this.googleClientId,
-          callback: (response: any) => this.handleGoogleCredential(response),
-        });
-        BaseAuthModal.isGoogleInitialized = true;
-      }
-
-      const target = document.getElementById('google-btn');
-      if (target) {
-        google.accounts.id.renderButton(target, {
-          theme: 'outline',
-          size: 'large',
-          width: '100%',
-        });
-      }
+    const target = this.googleBtn?.nativeElement;
+    if (typeof google === 'undefined' || !google.accounts || !target) {
+      return;
     }
-  }
 
-  public triggerGoogleLogin(): void {
-    if (typeof google !== 'undefined' && google.accounts) {
-      google.accounts.id.initialize({
-        client_id: this.googleClientId,
-        callback: (response: any) => this.handleGoogleCredential(response),
-      });
-      google.accounts.id.prompt();
-    }
+    google.accounts.id.initialize({
+      client_id: this.googleClientId,
+      callback: (response: any) => this.handleGoogleCredential(response),
+    });
+
+    google.accounts.id.renderButton(target, {
+      type: 'standard',
+      theme: 'outline',
+      size: 'large',
+      width: Math.min(Math.round(target.offsetWidth) || 300, 400),
+    });
   }
 
   protected handleGoogleCredential(googleResponse: any): void {

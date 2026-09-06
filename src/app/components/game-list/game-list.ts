@@ -2,6 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, HostListener, inject, OnInit, signal } from '@angular/core';
 import { Game } from '../../models/game';
 import { GameService } from '../../services/gameService';
+import { ViewTransitionService } from '../../services/viewTransitionService';
 import { CardSize } from '../game-card/cardsize';
 import { GameCard } from '../game-card/game-card';
 import { Searchbar } from '../searchbar/searchbar';
@@ -15,6 +16,7 @@ import { Searchbar } from '../searchbar/searchbar';
 })
 export class GameList implements OnInit {
   private gameService = inject(GameService);
+  private viewTransition = inject(ViewTransitionService);
 
   // signals
   games = signal<Game[]>([]);
@@ -77,10 +79,6 @@ export class GameList implements OnInit {
       this.idBeingDeleted.set(null);
     };
 
-    if (document.startViewTransition) {
-      document.startViewTransition(() => performDelete());
-    } else {
-      performDelete();
-    }
+    this.viewTransition.run(performDelete);
   }
 }

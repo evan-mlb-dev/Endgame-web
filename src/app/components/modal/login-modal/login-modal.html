@@ -36,11 +36,8 @@
     </div>
 
     <div class="google-btn-wrapper">
-      <button
-        type="button"
-        class="custom-google-btn"
-        (click)="triggerGoogleLogin()"
-      >
+      <div #googleBtn class="google-btn-overlay"></div>
+      <button type="button" class="custom-google-btn" tabindex="-1" aria-hidden="true">
         <svg class="google-icon" viewBox="0 0 24 24">
           <path
             fill="#4285F4"

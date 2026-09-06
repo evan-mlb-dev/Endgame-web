@@ -5,25 +5,35 @@ import { GameStatus, GameStatusCounts } from '@app/models/game-status.enum';
 import { UserGame, UserGamesMap } from '@app/models/userGame';
 import { BehaviorSubject, Observable, Subject, tap } from 'rxjs';
 import { environment } from '../../environments/environment';
+import { ViewTransitionService } from './viewTransitionService';
 
 @Injectable({
   providedIn: 'root',
 })
 export class UserGameService {
   private http = inject(HttpClient);
+  private viewTransition = inject(ViewTransitionService);
   private BASE_URL = `${environment.apiUrl}/usergame`;
   public lastUpdatedGame = signal<UserGameResponseDto | null>(null);
 
+  private static readonly EMPTY_COUNTS: GameStatusCounts = {
+    TO_PLAY: 0,
+    PLAYING: 0,
+    COMPLETED: 0,
+    DROPPED: 0,
+    ON_HOLD: 0,
+  };
+
   // Behaviors
-  private gameCountsSubject = new BehaviorSubject<GameStatusCounts | null>(
-    null,
-  );
+  private gameCountsSubject = new BehaviorSubject<GameStatusCounts>({
+    ...UserGameService.EMPTY_COUNTS,
+  });
   private animatedStatusSubject = new Subject<keyof GameStatusCounts>();
   private userGamesSubject = new BehaviorSubject<
     Partial<Record<GameStatus, UserGame[]>>
   >({});
   // Observable
-  public gameCounts$: Observable<GameStatusCounts | null> =
+  public gameCounts$: Observable<GameStatusCounts> =
     this.gameCountsSubject.asObservable();
   public animatedStatus$: Observable<keyof GameStatusCounts | null> =
     this.animatedStatusSubject.asObservable();
@@ -36,8 +46,6 @@ export class UserGameService {
   ): void {
     const currentCounts = this.gameCountsSubject.getValue();
 
-    if (!currentCounts) return;
-
     this.gameCountsSubject.next({
       ...currentCounts,
       [status]: (currentCounts[status] || 0) + amount,
@@ -48,7 +56,10 @@ export class UserGameService {
   refreshGameCounts(): void {
     this.getGameCounts().subscribe({
       next: (counts) => {
-        this.gameCountsSubject.next(counts);
+        this.gameCountsSubject.next({
+          ...UserGameService.EMPTY_COUNTS,
+          ...counts,
+        });
       },
       error: (err) => {
         console.error('Error, cant get game counts', err);
@@ -57,19 +68,13 @@ export class UserGameService {
   }
 
   resetGameCounts(): void {
-    this.gameCountsSubject.next({
-      TO_PLAY: 0,
-      PLAYING: 0,
-      COMPLETED: 0,
-      DROPPED: 0,
-      ON_HOLD: 0,
-    });
+    this.gameCountsSubject.next({ ...UserGameService.EMPTY_COUNTS });
   }
 
   refreshUserGames(): void {
     this.getUserGames().subscribe({
       next: (uGames) => {
-        this.userGamesSubject.next(uGames);
+        this.viewTransition.run(() => this.userGamesSubject.next(uGames));
       },
       error: (err) => {
         console.error('Error, cant get game counts', err);

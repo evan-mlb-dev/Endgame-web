@@ -17,6 +17,13 @@
     0 0 15px rgb(178 76 99 / 40%),
     0 0 20px rgb(178 76 99 / 20%);
 
+  opacity: 0;
+  transition: opacity 0.3s ease-out;
+
+  &.is-loaded {
+    opacity: 1;
+  }
+
   &.size-large {
     --card-height: 250px;
     --card-radius: 14px;
@@ -284,9 +291,9 @@
   animation: blob-bounce 30s infinite linear;
 }
 
-.animate-disappear {
+.game-card.animate-disappear {
+  pointer-events: none;
   opacity: 0;
-  animation: 0.7s ease-in-out;
 }
 
 .game-card-button:active {

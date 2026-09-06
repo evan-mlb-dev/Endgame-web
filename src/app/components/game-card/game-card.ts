@@ -7,6 +7,7 @@ import {
   Input,
   OnDestroy,
   Output,
+  signal,
   ViewChild,
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -25,6 +26,7 @@ import { Game } from '../../models/game';
   imports: [],
   templateUrl: './game-card.html',
   styleUrl: './game-card.scss',
+  host: { '[class.is-loaded]': 'imageLoaded()' },
 })
 export class GameCard implements AfterViewInit, OnDestroy {
   @Input({ required: true }) game!: Game;
@@ -52,6 +54,8 @@ export class GameCard implements AfterViewInit, OnDestroy {
   public isDeleted = false;
   public isLoading = false;
   public GameStatus = GameStatus;
+  public imageLoaded = signal(false);
+  public imageFailed = signal(false);
 
   constructor(private hostElement: ElementRef) {}
 
@@ -91,9 +95,7 @@ export class GameCard implements AfterViewInit, OnDestroy {
     if (this.game.id) {
       this.isLoading = true;
       this.userGameService.addUserGame(this.game.id, gameStatus).subscribe({
-        next: (res) => {
-          console.log('Success !', res);
-
+        next: () => {
           this.userGameService.updateGameCount(gameStatus, 1);
           const currentUrlStatus = this.status();
           if (currentUrlStatus) {
@@ -103,6 +105,7 @@ export class GameCard implements AfterViewInit, OnDestroy {
             );
           }
 
+          this.userGameService.refreshGameCounts();
           this.userGameService.refreshUserGames();
 
           this.onDelete();
@@ -115,11 +118,19 @@ export class GameCard implements AfterViewInit, OnDestroy {
     }
   }
 
+  onImageLoad(): void {
+    this.imageLoaded.set(true);
+  }
+
+  onImageError(): void {
+    this.imageFailed.set(true);
+  }
+
   onDelete() {
     this.isDeleted = true;
     setTimeout(() => {
       this.remove.emit(this.game.id);
-    }, 500);
+    }, 300);
   }
 
   ngOnDestroy() {

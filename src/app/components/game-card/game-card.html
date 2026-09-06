@@ -1,16 +1,19 @@
-@if (game.backgroundImage) {
+@if (game.backgroundImage && !imageFailed()) {
   <div
     #tiltCard
     class="game-card"
     [class.size-small]="size === 'small'"
     [class.size-large]="size === 'large'"
     [class.animate-disappear]="isDeleted"
+    [class.is-loaded]="imageLoaded()"
   >
     <img
       class="game-card-image"
       [src]="game.backgroundImage"
       [alt]="game.name"
       draggable="false"
+      (load)="onImageLoad()"
+      (error)="onImageError()"
     />
     <div class="game-card-bg"></div>
     <div class="game-card-blob"></div>
