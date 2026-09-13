@@ -2,15 +2,28 @@
   <nav class="login-action">
     <ul class="login-action-links">
       <li>
-        <div class="username-profil">
-          <div class="material-symbols-outlined user-profil-name-logo">
+        <button
+          type="button"
+          class="username-profil"
+          aria-label="Account menu"
+          [matMenuTriggerFor]="userMenu"
+        >
+          <span class="material-symbols-outlined user-profil-name-logo">
             account_circle
-          </div>
-          <a class="user-profil-name">{{ currentSession.username }}</a>
-        </div>
-      </li>
-      <li>
-        <a (click)="logout()">Log out</a>
+          </span>
+          <span class="user-profil-name">{{ currentSession.username }}</span>
+        </button>
+
+        <mat-menu #userMenu="matMenu" xPosition="before" class="user-menu">
+          <button mat-menu-item (click)="modalService.openEditUsernameModal()">
+            <span class="material-symbols-outlined">edit</span>
+            <span>Edit username</span>
+          </button>
+          <button mat-menu-item (click)="logout()">
+            <span class="material-symbols-outlined">logout</span>
+            <span>Log out</span>
+          </button>
+        </mat-menu>
       </li>
     </ul>
   </nav>

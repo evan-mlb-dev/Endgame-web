@@ -1,0 +1,41 @@
+<div class="modal-container">
+  <header class="modal-header">
+    <h3 class="modal-title">Username.</h3>
+  </header>
+
+  <mat-dialog-content>
+    <div class="error-message-container">
+      @if (errorMessage) {
+        <div class="error-banner">
+          <span class="error-icon">⚠️</span>
+          <span class="error-text">{{ errorMessage }}</span>
+        </div>
+      }
+    </div>
+
+    <form class="form-group" (ngSubmit)="onSave()">
+      <input
+        [(ngModel)]="username"
+        name="username"
+        type="text"
+        placeholder="username"
+        maxlength="30"
+        autocomplete="username"
+        cdkFocusInitial
+      />
+    </form>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button class="auth-cancel-btn button-raised red" (click)="onCancel()">
+      Cancel
+    </button>
+    <button
+      class="auth-btn button-raised green"
+      [disabled]="isSaving"
+      (click)="onSave()"
+    >
+      Save
+    </button>
+  </mat-dialog-actions>
+</div>

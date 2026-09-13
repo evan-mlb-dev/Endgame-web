@@ -1,5 +1,6 @@
 import { inject, Injectable } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
+import { EditUsernameModal } from '@app/components/modal/edit-username-modal/edit-username-modal';
 import { LoginModal } from '@app/components/modal/login-modal/login-modal';
 import { SigninModal } from '@app/components/modal/signin-modal/signin-modal';
 
@@ -11,6 +12,14 @@ export class ModalService {
 
   openLoginModal(): void {
     this.dialog.open(LoginModal, {
+      panelClass: 'login-modal',
+      backdropClass: 'blur-backdrop',
+      position: { top: '15vh' },
+    });
+  }
+
+  openEditUsernameModal(): void {
+    this.dialog.open(EditUsernameModal, {
       panelClass: 'login-modal',
       backdropClass: 'blur-backdrop',
       position: { top: '15vh' },

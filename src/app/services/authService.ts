@@ -12,6 +12,7 @@ export class AuthService {
   private readonly API_LOGIN = `${this.BASE_URL}/login`;
   private readonly API_REGISTER = `${this.BASE_URL}/register`;
   private readonly API_GOOGLE = `${this.BASE_URL}/google`;
+  private readonly API_UPDATE_USERNAME = `${environment.apiUrl}/user/update-username`;
 
   // Services
   private userGameService = inject(UserGameService);
@@ -40,6 +41,12 @@ export class AuthService {
   loginWithGoogle(googleToken: string) {
     return this.http
       .post(this.API_GOOGLE, { token: googleToken })
+      .pipe(tap((sessionJson) => this.handleSessionSuccess(sessionJson)));
+  }
+
+  updateUsername(username: string) {
+    return this.http
+      .post(this.API_UPDATE_USERNAME, { username })
       .pipe(tap((sessionJson) => this.handleSessionSuccess(sessionJson)));
   }
 
