@@ -7,6 +7,9 @@
         [style.--i]="i"
         [game]="game"
         [size]="cardSizeBacklog"
+        [removable]="true"
+        [isRemoving]="removingIds().has(game.id)"
+        (removeFromList)="onRemoveGame($event)"
       >
       </app-game-card>
     } @empty {

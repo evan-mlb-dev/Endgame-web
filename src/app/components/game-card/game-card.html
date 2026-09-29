@@ -47,6 +47,18 @@
       >
         <span class="material-symbols-outlined">check_box</span>
       </button>
+      @if (removable) {
+        <button
+          type="button"
+          class="game-card-button game-card-action-remove"
+          aria-label="Remove from list"
+          title="Remove from list"
+          [disabled]="isRemoving"
+          (click)="onRemoveFromList($event)"
+        >
+          <span class="material-symbols-outlined">delete</span>
+        </button>
+      }
     </div>
   </div>
 }

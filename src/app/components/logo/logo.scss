@@ -1,8 +1,13 @@
 .logo-link {
+  user-select: none;
+
   display: inline-block;
+
   font-family: inherit;
   color: inherit;
   text-decoration: none;
+
+  -webkit-tap-highlight-color: transparent;
 }
 
 .endgame-logo {

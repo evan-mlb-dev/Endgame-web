@@ -12,12 +12,12 @@
   height: var(--card-height);
   border-radius: var(--card-radius);
 
+  opacity: 0;
   background: var(--card-bg);
   box-shadow:
     0 0 15px rgb(178 76 99 / 40%),
     0 0 20px rgb(178 76 99 / 20%);
 
-  opacity: 0;
   transition: opacity 0.3s ease-out;
 
   &.is-loaded {
@@ -270,6 +270,20 @@
 
     &.game-card-action-3 {
       background: var(--secondary-color);
+    }
+
+    &.game-card-action-remove {
+      background: var(--bg-dark-lighter-2);
+      transition: background-color 0.2s ease;
+
+      &:hover {
+        background: #b3263e;
+      }
+
+      &:disabled {
+        cursor: wait;
+        opacity: 0.6;
+      }
     }
   }
 }

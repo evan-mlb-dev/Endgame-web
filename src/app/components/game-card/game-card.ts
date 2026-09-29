@@ -32,7 +32,11 @@ export class GameCard implements AfterViewInit, OnDestroy {
   @Input({ required: true }) game!: Game;
   @Input({ required: true }) size!: string;
 
+  @Input() removable = false;
+  @Input() isRemoving = false;
+
   @Output() remove = new EventEmitter<number>();
+  @Output() removeFromList = new EventEmitter<number>();
 
   @ViewChild('tiltCard') tiltCard?: ElementRef;
 
@@ -116,6 +120,11 @@ export class GameCard implements AfterViewInit, OnDestroy {
         },
       });
     }
+  }
+
+  onRemoveFromList(event: MouseEvent): void {
+    event.stopPropagation();
+    this.removeFromList.emit(this.game.id);
   }
 
   onImageLoad(): void {
