@@ -7,6 +7,8 @@ export interface UserGame {
   status: GameStatus;
   personalNote?: string | null;
   personalRating?: number | null;
+  progress?: number | null;
+  position?: number | null;
 }
 
 export type UserGamesMap = Partial<Record<GameStatus, UserGame[]>>;

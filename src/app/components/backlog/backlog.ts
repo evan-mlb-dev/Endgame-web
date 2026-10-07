@@ -47,29 +47,30 @@ export class Backlog implements OnInit, OnDestroy {
   games = signal<Game[]>([]);
   userGames = signal<Partial<Record<GameStatus, UserGame[]>> | null>(null);
   // Signal computing
-  gamesToPlay = computed(() => {
-    const ids = new Set(
-      this.userGames()?.TO_PLAY?.map((ug) => ug.gameId) ?? [],
-    );
-    return this.games().filter((game) => ids.has(game.id));
-  });
+  gamesToPlay = computed(() =>
+    this.orderGames(this.userGames()?.TO_PLAY ?? []),
+  );
 
-  gamesPlaying = computed(() => {
-    const ids = new Set(
-      this.userGames()?.PLAYING?.map((ug) => ug.gameId) ?? [],
-    );
-    return this.games().filter((game) => ids.has(game.id));
-  });
+  gamesPlaying = computed(() =>
+    this.orderGames(this.userGames()?.PLAYING ?? []),
+  );
 
   gamesEnded = computed(() => {
     const userGamesData = this.userGames();
-    const ids = new Set([
-      ...(userGamesData?.COMPLETED?.map((ug) => ug.gameId) ?? []),
-      ...(userGamesData?.DROPPED?.map((ug) => ug.gameId) ?? []),
-      ...(userGamesData?.ON_HOLD?.map((ug) => ug.gameId) ?? []),
+    return this.orderGames([
+      ...(userGamesData?.COMPLETED ?? []),
+      ...(userGamesData?.DROPPED ?? []),
+      ...(userGamesData?.ON_HOLD ?? []),
     ]);
-    return this.games().filter((game) => ids.has(game.id));
   });
+
+  private orderGames(userGames: UserGame[]): Game[] {
+    const gamesById = new Map(this.games().map((game) => [game.id, game]));
+    return [...userGames]
+      .sort((a, b) => (a.position ?? 0) - (b.position ?? 0) || a.id - b.id)
+      .map((userGame) => gamesById.get(userGame.gameId))
+      .filter((game): game is Game => game !== undefined);
+  }
 
   ngOnInit(): void {
     this.sessionSubscription = this.authService.userSession$.subscribe({

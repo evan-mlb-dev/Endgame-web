@@ -4,6 +4,7 @@ export class Game {
   public released!: string;
   public backgroundImage!: string;
   public rating!: number;
+  public playtime?: number;
   public metacritic?: number;
 
   constructor(init?: Partial<Game>) {

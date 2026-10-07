@@ -1,0 +1,89 @@
+<article class="playing-card" [class.is-loaded]="imageLoaded()">
+  <div class="playing-card-cover">
+    <button
+      type="button"
+      class="playing-card-handle"
+      cdkDragHandle
+      aria-label="Drag to reorder"
+      title="Drag to reorder"
+    >
+      <span class="material-symbols-outlined">drag_indicator</span>
+    </button>
+    @if (game().backgroundImage) {
+      <img
+        [src]="game().backgroundImage"
+        [alt]="game().name"
+        draggable="false"
+        (load)="imageLoaded.set(true)"
+        (error)="imageLoaded.set(true)"
+      />
+    }
+  </div>
+
+  <div class="playing-card-body">
+    <header class="playing-card-header">
+      <h3 class="playing-card-title">{{ game().name }}</h3>
+      <span class="playing-card-badge">{{ game().releasedYear }}</span>
+    </header>
+
+    @if (game().playtime) {
+      <p class="playing-card-meta">
+        <span class="material-symbols-outlined">schedule</span>
+        ~{{ game().playtime }} h average
+      </p>
+    }
+
+    <div class="playing-card-progress">
+      <div class="playing-card-progress-header">
+        <span class="playing-card-progress-label">Progress</span>
+        <span class="playing-card-progress-value"
+          >{{ displayedProgress() }}%</span
+        >
+      </div>
+      <input
+        class="playing-card-slider"
+        type="range"
+        min="0"
+        max="100"
+        step="5"
+        aria-label="Progress"
+        [value]="displayedProgress()"
+        [style.--progress]="displayedProgress() + '%'"
+        [disabled]="busy()"
+        (input)="onProgressInput($event)"
+        (change)="onProgressCommit($event)"
+      />
+    </div>
+
+    <div class="playing-card-actions">
+      <button
+        type="button"
+        class="playing-card-action to-play"
+        [disabled]="busy()"
+        (click)="moveTo.emit(GameStatus.TO_PLAY)"
+      >
+        <span class="material-symbols-outlined">calendar_add_on</span>
+        <span>To play</span>
+      </button>
+      <button
+        type="button"
+        class="playing-card-action ended"
+        [disabled]="busy()"
+        (click)="moveTo.emit(GameStatus.COMPLETED)"
+      >
+        <span class="material-symbols-outlined">check_box</span>
+        <span>Ended</span>
+      </button>
+      <button
+        type="button"
+        class="playing-card-action remove"
+        aria-label="Remove from list"
+        title="Remove from list"
+        [disabled]="busy()"
+        (click)="remove.emit()"
+      >
+        <span class="material-symbols-outlined">delete</span>
+      </button>
+    </div>
+  </div>
+</article>

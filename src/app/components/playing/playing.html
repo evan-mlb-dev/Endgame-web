@@ -1,19 +1,26 @@
-<div class="game-grid" [class]="'game-grid size-' + cardSizeBacklog">
-  @if (games; as gamesList) {
-    @for (game of gamesList; track game.id; let i = $index) {
-      <app-game-card
+<div
+  class="playing-list"
+  cdkDropList
+  cdkDropListOrientation="mixed"
+  (cdkDropListDropped)="onDrop($event)"
+>
+  @if (games) {
+    @for (game of orderedGames(); track game.id) {
+      <app-playing-card
+        cdkDrag
+        [cdkDragData]="game"
         [style.view-transition-name]="'card-' + game.id"
-        class="stagger-item"
-        [style.--i]="i"
         [game]="game"
-        [size]="cardSizeBacklog"
-        [removable]="true"
-        [isRemoving]="removingIds().has(game.id)"
-        (removeFromList)="onRemoveGame($event)"
+        [progress]="progressOf(game.id)"
+        [busy]="busyIds().has(game.id)"
+        (progressChange)="onProgressChange(game.id, $event)"
+        (moveTo)="onMoveGame(game.id, $event)"
+        (remove)="onRemoveGame(game.id)"
       >
-      </app-game-card>
+        <div class="playing-card-placeholder" *cdkDragPlaceholder></div>
+      </app-playing-card>
     } @empty {
-      <p>Empty list.</p>
+      <p class="playing-empty">Empty list.</p>
     }
   }
 </div>

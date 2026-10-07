@@ -129,4 +129,14 @@ export class UserGameService {
   removeUserGame(gameId: number): Observable<void> {
     return this.http.delete<void>(`${this.BASE_URL}/${gameId}`);
   }
+
+  updateProgress(gameId: number, progress: number): Observable<void> {
+    return this.http.patch<void>(`${this.BASE_URL}/${gameId}/progress`, {
+      progress,
+    });
+  }
+
+  reorderUserGames(gameIds: number[]): Observable<void> {
+    return this.http.put<void>(`${this.BASE_URL}/order`, { gameIds });
+  }
 }
