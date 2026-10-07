@@ -100,6 +100,8 @@ html {
 }
 
 body {
+  user-select: none;
+
   display: flex;
   flex-direction: column;
 
@@ -110,6 +112,12 @@ body {
   color: var(--text-main-2);
 
   background-color: var(--bg-dark);
+}
+
+input,
+textarea,
+[contenteditable="true"] {
+  user-select: text;
 }
 
 app-root {
