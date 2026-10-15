@@ -1,6 +1,7 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Game } from '@app/models/game';
+import { TimeToBeat } from '@app/models/time-to-beat';
 import { Observable, of } from 'rxjs';
 import { environment } from '../../environments/environment';
 
@@ -24,6 +25,10 @@ export class GameService {
   searchGames(name: string): Observable<any[]> {
     const params = new HttpParams().set('name', name);
     return this.http.get<any[]>(this.API_SEARCH_GAME, { params });
+  }
+
+  getTimeToBeat(gameId: number): Observable<TimeToBeat> {
+    return this.http.get<TimeToBeat>(`${this.BASE_URL}/${gameId}/time-to-beat`);
   }
 
   getGamesByIds(gameIds: string[]): Observable<Game[]> {

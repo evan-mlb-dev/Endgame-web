@@ -26,7 +26,32 @@
       <span class="playing-card-badge">{{ game().releasedYear }}</span>
     </header>
 
-    @if (game().playtime) {
+    @if (timeToBeat() === undefined) {
+      <div class="playing-card-times is-loading">
+        <div class="playing-card-time"></div>
+        <div class="playing-card-time"></div>
+      </div>
+    } @else if (hasTimeToBeat()) {
+      <div class="playing-card-times">
+        <div class="playing-card-time" title="Average time to finish the story">
+          <span class="material-symbols-outlined">schedule</span>
+          <span class="playing-card-time-label">Story</span>
+          <span class="playing-card-time-value">{{
+            formatHours(timeToBeat()!.main)
+          }}</span>
+        </div>
+        <div
+          class="playing-card-time completionist"
+          title="Average time to complete 100%"
+        >
+          <span class="material-symbols-outlined">emoji_events</span>
+          <span class="playing-card-time-label">100%</span>
+          <span class="playing-card-time-value">{{
+            formatHours(timeToBeat()!.completionist)
+          }}</span>
+        </div>
+      </div>
+    } @else if (game().playtime) {
       <p class="playing-card-meta">
         <span class="material-symbols-outlined">schedule</span>
         ~{{ game().playtime }} h average
