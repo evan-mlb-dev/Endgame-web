@@ -2,31 +2,37 @@
 
 :root {
   /* Main colors */
-  --primary-color: #ff2e63;
-  --secondary-color: #00df9a;
-  --ternary-color: #7869ff;
+  --color-toplay: #7869ff;
+  --color-playing: #ff2e63;
+  --color-ended: #00df9a;
+  --color-accent: #ff2e63;
+  --color-accent-soft: #ff2e6340;
+  --color-highlight: #fff;
+  --color-ui: #64748b;
+  --color-danger: #ff4d6d;
 
-  /* Main colors Bg */
-  --bg-primary: #1a090e;
-  --bg-primary-lighter: #ff2e6340;
-  --bg-secondary: #091a15;
-  --bg-ternary: #120f24;
-
-  /* Bg colors */
-  --bg-dark: #0b0e14;
-  --bg-dark-lighter: #12161f;
-  --bg-dark-lighter-2: #2d3036;
+  /* Backgrounds */
+  --bg-page: #0b0e14;
+  --bg-surface: #12161f;
+  --bg-surface-raised: #2d3036;
   --bg-modal: #1a1d24;
-  --card-bg: #34344a;
+  --bg-card: #34344a;
 
   /* Text */
-  --text-main: #94a3b8;
-  --text-main-2: #fff;
+  --text-muted: #94a3b8;
+  --text-primary: #fff;
+  --border-subtle: rgb(255 255 255 / 8%);
+  --border-input: #2b2c37;
+  --border-input-hover: #2f303d;
+  --fill-subtle: rgb(255 255 255 / 6%);
+  --fill-soft: rgb(255 255 255 / 10%);
+  --shadow-card: 0 10px 30px rgb(0 0 0 / 35%);
+  --shadow-color: rgb(0 0 0 / 40%);
 
   /* Button theme - To Play */
   --btn-toplay-bg: #493dbd;
   --btn-toplay-hover-bg: #7869ff;
-  --btn-toplay-text: var(--ternary-color);
+  --btn-toplay-text: var(--color-toplay);
   --btn-toplay-border: #2b2278;
   --btn-toplay-glow: rgb(120 105 255 / 30%);
   --btn-toplay-glow-hover: rgb(120 105 255 / 60%);
@@ -34,45 +40,54 @@
   /* Button theme - Playing */
   --btn-playing-bg: #a01c3e;
   --btn-playing-hover-bg: #ff2e63;
-  --btn-playing-text: var(--primary-color);
+  --btn-playing-text: var(--color-playing);
   --btn-playing-border: #6e1028;
   --btn-playing-glow: rgb(255 46 99 / 30%);
   --btn-playing-glow-hover: rgb(255 46 99 / 60%);
 
   /* Button theme - Completed */
-  --btn-completed-bg: #008f63;
-  --btn-completed-hover-bg: #00df9a;
-  --btn-completed-text: var(--secondary-color);
-  --btn-completed-border: #00573c;
-  --btn-completed-glow: rgb(0 223 154 / 30%);
-  --btn-completed-glow-hover: rgb(0 223 154 / 60%);
+  --btn-ended-bg: #008f63;
+  --btn-ended-hover-bg: #00df9a;
+  --btn-ended-text: var(--color-ended);
+  --btn-ended-border: #00573c;
+  --btn-ended-glow: rgb(0 223 154 / 30%);
+  --btn-ended-glow-hover: rgb(0 223 154 / 60%);
+
+  color-scheme: dark;
 
   .light-theme {
     /* Main colors */
-    --primary-color: #e6004c;
-    --secondary-color: #00a875;
-    --ternary-color: #5b4bf7;
-
-    /* Main colors Bg */
-    --bg-primary: #1a090e;
-    --bg-primary-lighter: #ff2e6340;
-    --bg-secondary: #091a15;
-    --bg-ternary: #120f24;
+    --color-toplay: #5b4bf7;
+    --color-playing: #e6004c;
+    --color-ended: #00a875;
+    --color-accent: #e6004c;
+    --color-accent-soft: #e6004c33;
+    --color-highlight: #0f172a;
+    --color-ui: #94a3b8;
+    --color-danger: #e11d48;
 
     /* Backgrounds */
-    --bg-dark: #b9cde2;
-    --bg-dark-lighter: #12161f;
-    --bg-modal: #fff;
-    --card-bg: #fff;
+    --bg-page: #d8dee8;
+    --bg-surface: #e7ebf1;
+    --bg-surface-raised: #cdd5e1;
+    --bg-modal: #e9edf3;
+    --bg-card: #c2cbd8;
 
     /* Text */
-    --text-main: #64748b;
-    --text-main-2: #cdcfd3;
+    --text-muted: #5b6475;
+    --text-primary: #0f172a;
+    --border-subtle: rgb(15 23 42 / 8%);
+    --border-input: #c2cbd8;
+    --border-input-hover: #a9b4c4;
+    --fill-subtle: rgb(15 23 42 / 5%);
+    --fill-soft: rgb(15 23 42 / 8%);
+    --shadow-card: 0 8px 24px rgb(15 23 42 / 10%);
+    --shadow-color: rgb(15 23 42 / 15%);
 
     /* Button theme - To Play */
     --btn-toplay-bg: #493dbd;
     --btn-toplay-hover-bg: #7869ff;
-    --btn-toplay-text: var(--ternary-color);
+    --btn-toplay-text: #d9d4ff;
     --btn-toplay-border: #2b2278;
     --btn-toplay-glow: rgb(120 105 255 / 30%);
     --btn-toplay-glow-hover: rgb(120 105 255 / 60%);
@@ -80,18 +95,20 @@
     /* Button theme - Playing */
     --btn-playing-bg: #a01c3e;
     --btn-playing-hover-bg: #ff2e63;
-    --btn-playing-text: var(--primary-color);
+    --btn-playing-text: #ffd0dc;
     --btn-playing-border: #6e1028;
     --btn-playing-glow: rgb(255 46 99 / 30%);
     --btn-playing-glow-hover: rgb(255 46 99 / 60%);
 
     /* Button theme - Completed */
-    --btn-completed-bg: #008f63;
-    --btn-completed-hover-bg: #00df9a;
-    --btn-completed-text: var(--secondary-color);
-    --btn-completed-border: #00573c;
-    --btn-completed-glow: rgb(0 223 154 / 30%);
-    --btn-completed-glow-hover: rgb(0 223 154 / 60%);
+    --btn-ended-bg: #008f63;
+    --btn-ended-hover-bg: #00df9a;
+    --btn-ended-text: #c4f7e6;
+    --btn-ended-border: #00573c;
+    --btn-ended-glow: rgb(0 223 154 / 30%);
+    --btn-ended-glow-hover: rgb(0 223 154 / 60%);
+
+    color-scheme: light;
   }
 }
 
@@ -109,9 +126,9 @@ body {
   margin: 0;
 
   font-family: Rajdhani, sans-serif;
-  color: var(--text-main-2);
+  color: var(--text-primary);
 
-  background-color: var(--bg-dark);
+  background-color: var(--bg-page);
 }
 
 input,
@@ -136,27 +153,27 @@ app-footer {
   height: 100px;
   margin-top: auto;
 
-  background-color: var(--bg-dark-lighter);
+  background-color: var(--bg-surface);
 }
 
 h1 {
   font-size: 2rem;
   font-weight: 700;
-  color: var(--primary-color);
+  color: var(--color-accent);
   letter-spacing: 2px;
 }
 
 h2 {
   font-size: 1rem;
   font-weight: 500;
-  color: var(--primary-color);
+  color: var(--color-accent);
   letter-spacing: 2px;
 }
 
 h3 {
   font-size: 30px;
   font-weight: 200;
-  color: var(--secondary-color);
+  color: var(--color-highlight);
   letter-spacing: 1px;
 }
 
@@ -168,8 +185,8 @@ a {
 
   background: linear-gradient(
       to right,
-      var(--secondary-color) 50%,
-      var(--text-main) 50%
+      var(--color-highlight) 50%,
+      var(--text-muted) 50%
     )
     100% 0 / 200% 100%;
   background-clip: text;
@@ -180,7 +197,7 @@ a {
   &.active {
     position: relative;
     border-bottom: none;
-    color: var(--secondary-color);
+    color: var(--color-highlight);
 
     &::after {
       content: "";
@@ -192,7 +209,7 @@ a {
 
       width: 0;
       height: 0;
-      border-top: 6px solid var(--secondary-color);
+      border-top: 6px solid var(--color-highlight);
       border-right: 6px solid transparent;
       border-left: 6px solid transparent;
     }
@@ -238,7 +255,7 @@ a {
   &.playing {
     --btn-bg-color: #a01c3e;
     --btn-hover-color: #ff2e63;
-    --btn-text-color: var(--primary-color);
+    --btn-text-color: var(--color-playing);
     --btn-border-color: #6e1028;
     --btn-glow-color: rgb(255 46 99 / 30%);
     --btn-glow-hover: rgb(255 46 99 / 60%);
@@ -248,7 +265,7 @@ a {
   &.completed {
     --btn-bg-color: #008f63;
     --btn-hover-color: #00df9a;
-    --btn-text-color: var(--secondary-color);
+    --btn-text-color: var(--color-ended);
     --btn-border-color: #00573c;
     --btn-glow-color: rgb(0 223 154 / 30%);
     --btn-glow-hover: rgb(0 223 154 / 60%);
@@ -296,7 +313,7 @@ a {
 
   min-width: 200px;
   margin-top: 8px;
-  border: 1px solid var(--ternary-color);
+  border: 1px solid var(--color-ui);
   border-radius: 12px;
 
   background: var(--bg-modal);
@@ -308,7 +325,7 @@ a {
 
   .mat-mdc-menu-item {
     min-height: 44px;
-    color: var(--text-main);
+    color: var(--text-muted);
     transition:
       background-color 0.15s ease,
       color 0.15s ease;
@@ -326,14 +343,14 @@ a {
 
     .material-symbols-outlined {
       font-size: 22px;
-      color: var(--ternary-color);
+      color: var(--color-ui);
     }
 
     &:hover,
     &.cdk-program-focused,
     &.cdk-keyboard-focused {
-      color: var(--text-main-2);
-      background: rgb(120 105 255 / 15%);
+      color: var(--text-primary);
+      background: var(--fill-subtle);
     }
   }
 }

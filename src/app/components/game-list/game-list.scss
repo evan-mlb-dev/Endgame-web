@@ -12,7 +12,7 @@
 
     position: absolute;
     z-index: -1;
-    inset: -120px -50px -155px;
+    inset: -120px 0 -155px;
 
     opacity: 0;
     background: linear-gradient(
@@ -40,7 +40,7 @@
 
 .dashboard-container {
   display: block;
-  background-color: var(--bg-dark-lighter);
+  background-color: var(--bg-surface);
 }
 
 .searchbar-container {

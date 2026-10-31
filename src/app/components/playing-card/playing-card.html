@@ -26,18 +26,16 @@
       <span class="playing-card-badge">{{ game().releasedYear }}</span>
     </header>
 
-    @if (timeToBeat() === undefined) {
-      <div class="playing-card-times is-loading">
-        <div class="playing-card-time"></div>
-        <div class="playing-card-time"></div>
-      </div>
-    } @else if (hasTimeToBeat()) {
-      <div class="playing-card-times">
+    @if (timeToBeat() === undefined || hasTimeToBeat()) {
+      <div
+        class="playing-card-times"
+        [class.is-loading]="timeToBeat() === undefined"
+      >
         <div class="playing-card-time" title="Average time to finish the story">
           <span class="material-symbols-outlined">schedule</span>
           <span class="playing-card-time-label">Story</span>
           <span class="playing-card-time-value">{{
-            formatHours(timeToBeat()!.main)
+            formatHours(timeToBeat()?.main ?? null)
           }}</span>
         </div>
         <div
@@ -47,7 +45,7 @@
           <span class="material-symbols-outlined">emoji_events</span>
           <span class="playing-card-time-label">100%</span>
           <span class="playing-card-time-value">{{
-            formatHours(timeToBeat()!.completionist)
+            formatHours(timeToBeat()?.completionist ?? null)
           }}</span>
         </div>
       </div>
