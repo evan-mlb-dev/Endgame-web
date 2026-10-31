@@ -22,7 +22,7 @@
   outline: none;
   box-shadow:
     0 6px 0 var(--btn-border-color),
-    0 10px 15px rgb(0 0 0 / 40%),
+    0 10px 15px var(--shadow-color),
     0 0 12px var(--btn-glow-color);
 
   transition:
@@ -52,9 +52,20 @@
   }
 
   .dashboard-counter {
-    padding: 4px;
-    font-size: 20px;
-    text-shadow: 0 0 8px rgb(0 0 0 / 60%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 30px;
+    height: 30px;
+    margin-left: 8px;
+    padding: 0 8px;
+    border-radius: 999px;
+
+    font-size: 16px;
+    line-height: 1;
+
+    background: rgb(0 0 0 / 25%);
   }
 
   /* ==========================================================================
@@ -74,7 +85,7 @@
     transform: translateY(4px);
     box-shadow:
       0 2px 0 var(--btn-border-color),
-      0 4px 8px rgb(0 0 0 / 40%);
+      0 4px 8px var(--shadow-color);
   }
 
   /* ==========================================================================
@@ -99,12 +110,12 @@
   }
 
   &.green {
-    --btn-bg-color: var(--btn-completed-bg);
-    --btn-hover-bg: var(--btn-completed-hover-bg);
-    --btn-text-color: var(--btn-completed-text);
-    --btn-border-color: var(--btn-completed-border);
-    --btn-glow-color: var(--btn-completed-glow);
-    --btn-glow-hover: var(--btn-completed-glow-hover);
+    --btn-bg-color: var(--btn-ended-bg);
+    --btn-hover-bg: var(--btn-ended-hover-bg);
+    --btn-text-color: var(--btn-ended-text);
+    --btn-border-color: var(--btn-ended-border);
+    --btn-glow-color: var(--btn-ended-glow);
+    --btn-glow-hover: var(--btn-ended-glow-hover);
   }
 }
 
@@ -113,6 +124,8 @@
    ========================================================================== */
 
 .google-btn-wrapper {
+  position: relative;
+
   display: flex;
   align-items: center;
   justify-content: center;
@@ -138,7 +151,7 @@
 
     backface-visibility: hidden;
     background-color: #fff;
-    box-shadow: 0 6px 0 var(--text-main);
+    box-shadow: 0 6px 0 var(--text-muted);
 
     transition:
       transform 0.15s ease,
@@ -164,8 +177,6 @@
 
   }
 
-  position: relative;
-
   .google-btn-overlay {
     position: absolute;
     z-index: 1;
@@ -185,7 +196,7 @@
     transform: translateY(-2px);
     background-color: #fff;
     box-shadow:
-      0 8px 0 var(--text-main),
+      0 8px 0 var(--text-muted),
       0 12px 20px rgb(0 0 0 / 50%),
       0 0 20px var(--btn-toplay-glow-hover);
   }
