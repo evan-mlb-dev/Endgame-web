@@ -1,3 +1,4 @@
+import { GameGoal } from './game-goal';
 import { GameStatus } from './game-status.enum';
 
 export interface UserGame {
@@ -9,6 +10,8 @@ export interface UserGame {
   personalRating?: number | null;
   progress?: number | null;
   position?: number | null;
+  goal?: GameGoal | null;
+  completedAt?: string | null;
 }
 
 export type UserGamesMap = Partial<Record<GameStatus, UserGame[]>>;

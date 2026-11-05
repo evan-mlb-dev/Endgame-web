@@ -1,0 +1,96 @@
+<article
+  class="queue-item"
+  [class.featured]="featured()"
+  [class.is-loaded]="imageLoaded() || !game().backgroundImage"
+>
+  <button
+    type="button"
+    class="queue-handle"
+    cdkDragHandle
+    aria-label="Drag to reorder"
+    title="Drag to reorder"
+  >
+    <span class="material-symbols-outlined">drag_indicator</span>
+  </button>
+
+  <span class="queue-rank">
+    @if (featured()) {
+      Up next
+    } @else {
+      #{{ rank() }}
+    }
+  </span>
+
+  <div class="queue-cover">
+    @if (game().backgroundImage) {
+      <img
+        [src]="game().backgroundImage"
+        [alt]="game().name"
+        draggable="false"
+        (load)="imageLoaded.set(true)"
+        (error)="imageLoaded.set(true)"
+      />
+    }
+  </div>
+
+  <div class="queue-info">
+    <h3 class="queue-title">{{ game().name }}</h3>
+    <span class="queue-year">{{ game().releasedYear }}</span>
+  </div>
+
+  <div class="queue-goal" role="group" aria-label="Goal">
+    <button
+      type="button"
+      class="queue-goal-option"
+      [class.selected]="goal() === 'STORY'"
+      [attr.aria-pressed]="goal() === 'STORY'"
+      [disabled]="busy()"
+      (click)="selectGoal('STORY')"
+    >
+      <span class="material-symbols-outlined">menu_book</span>
+      <span>Story</span>
+    </button>
+    <button
+      type="button"
+      class="queue-goal-option"
+      [class.selected]="goal() === 'COMPLETIONIST'"
+      [attr.aria-pressed]="goal() === 'COMPLETIONIST'"
+      [disabled]="busy()"
+      (click)="selectGoal('COMPLETIONIST')"
+    >
+      <span class="material-symbols-outlined">emoji_events</span>
+      <span>100%</span>
+    </button>
+  </div>
+
+  <div class="queue-time" [class.is-loading]="seconds() === undefined">
+    <span class="material-symbols-outlined">schedule</span>
+    <span>{{ formatHours(seconds()) }}</span>
+  </div>
+
+  <div class="queue-actions">
+    <button
+      type="button"
+      class="queue-action start"
+      [disabled]="busy()"
+      title="Start playing"
+      aria-label="Start playing"
+      (click)="start.emit()"
+    >
+      <span class="material-symbols-outlined">play_arrow</span>
+      @if (featured()) {
+        <span>Start playing</span>
+      }
+    </button>
+    <button
+      type="button"
+      class="queue-action remove"
+      [disabled]="busy()"
+      title="Remove from list"
+      aria-label="Remove from list"
+      (click)="remove.emit()"
+    >
+      <span class="material-symbols-outlined">delete</span>
+    </button>
+  </div>
+</article>

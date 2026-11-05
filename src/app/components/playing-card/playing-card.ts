@@ -14,6 +14,7 @@ import { Game } from '@app/models/game';
 import { GameStatus } from '@app/models/game-status.enum';
 import { TimeToBeat } from '@app/models/time-to-beat';
 import { GameService } from '@app/services/gameService';
+import { formatHours } from '@app/utils/format-hours';
 
 @Component({
   selector: 'app-playing-card',
@@ -58,13 +59,7 @@ export class PlayingCard implements OnInit {
       });
   }
 
-  formatHours(seconds: number | null): string {
-    if (seconds === null) return '—';
-    const hours = seconds / 3600;
-    if (hours < 1) return `${Math.max(1, Math.round(seconds / 60))} min`;
-    const rounded = hours < 10 ? Math.round(hours * 2) / 2 : Math.round(hours);
-    return `${rounded} h`;
-  }
+  formatHours = formatHours;
 
   onProgressInput(event: Event): void {
     this.draftProgress.set(this.readValue(event));

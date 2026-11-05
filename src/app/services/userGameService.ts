@@ -1,6 +1,7 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable, signal } from '@angular/core';
 import { UserGameResponseDto } from '@app/models/dto/userGameResponseDto';
+import { GameGoal } from '@app/models/game-goal';
 import { GameStatus, GameStatusCounts } from '@app/models/game-status.enum';
 import { UserGame, UserGamesMap } from '@app/models/userGame';
 import { BehaviorSubject, Observable, Subject, tap } from 'rxjs';
@@ -133,6 +134,16 @@ export class UserGameService {
   updateProgress(gameId: number, progress: number): Observable<void> {
     return this.http.patch<void>(`${this.BASE_URL}/${gameId}/progress`, {
       progress,
+    });
+  }
+
+  updateGoal(gameId: number, goal: GameGoal): Observable<void> {
+    return this.http.patch<void>(`${this.BASE_URL}/${gameId}/goal`, { goal });
+  }
+
+  updateCompletedAt(gameId: number, completedAt: string): Observable<void> {
+    return this.http.patch<void>(`${this.BASE_URL}/${gameId}/completed-at`, {
+      completedAt,
     });
   }
 

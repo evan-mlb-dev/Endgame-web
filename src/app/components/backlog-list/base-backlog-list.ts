@@ -1,3 +1,4 @@
+import { CdkDragDrop, moveItemInArray } from '@angular/cdk/drag-drop';
 import { Directive, inject, Input, signal } from '@angular/core';
 import { Game } from '@app/models/game';
 import { GameStatus } from '@app/models/game-status.enum';
@@ -15,14 +16,49 @@ export abstract class BaseBacklogList {
   @Input() cardSizeBacklog: CardSize = 'small';
 
   public busyIds = signal<ReadonlySet<number>>(new Set());
+  private orderOverride = signal<number[] | null>(null);
+
+  orderedGames(): Game[] {
+    const games = this.games ?? [];
+    const order = this.orderOverride();
+    if (!order) {
+      return games;
+    }
+    const indexById = new Map(order.map((gameId, index) => [gameId, index]));
+    const rank = (game: Game) => indexById.get(game.id) ?? order.length;
+    return [...games].sort((a, b) => rank(a) - rank(b));
+  }
+
+  onDrop(event: CdkDragDrop<Game[]>): void {
+    if (event.previousIndex === event.currentIndex) {
+      return;
+    }
+
+    const gameIds = this.orderedGames().map((game) => game.id);
+    moveItemInArray(gameIds, event.previousIndex, event.currentIndex);
+
+    const previousOrder = this.orderOverride();
+    this.orderOverride.set(gameIds);
+
+    this.userGameService.reorderUserGames(gameIds).subscribe({
+      error: (err) => {
+        console.error('Error, cant save order', err);
+        this.orderOverride.set(previousOrder);
+      },
+    });
+  }
 
   onRemoveGame(gameId: number): void {
     const status = this.findStatus(gameId);
-    this.runListAction(gameId, this.userGameService.removeUserGame(gameId), () => {
-      if (status) {
-        this.userGameService.updateGameCount(status, -1);
-      }
-    });
+    this.runListAction(
+      gameId,
+      this.userGameService.removeUserGame(gameId),
+      () => {
+        if (status) {
+          this.userGameService.updateGameCount(status, -1);
+        }
+      },
+    );
   }
 
   onMoveGame(gameId: number, newStatus: GameStatus): void {

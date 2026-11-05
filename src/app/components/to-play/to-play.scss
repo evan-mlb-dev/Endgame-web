@@ -1,1 +1,77 @@
-@use "../../shared/game-grid";
+.queue {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 10px 20px;
+}
+
+.queue-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  align-items: baseline;
+
+  font-family: Rajdhani, sans-serif;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.queue-summary-count {
+  font-size: 1.05rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.queue-summary-total {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+
+  font-family: Orbitron, sans-serif;
+  font-size: 1.1rem;
+  color: var(--text-primary);
+
+  .material-symbols-outlined {
+    font-size: 20px;
+    color: var(--color-toplay);
+  }
+}
+
+.queue-summary-note {
+  font-size: 0.95rem;
+  opacity: 0.8;
+}
+
+.queue-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.queue-empty {
+  text-align: center;
+}
+
+.queue-placeholder {
+  min-height: 72px;
+  border: 2px dashed rgb(120 105 255 / 60%);
+  border-radius: 12px;
+  background: rgb(120 105 255 / 6%);
+}
+
+.cdk-drag-preview {
+  opacity: 0.95;
+  filter: drop-shadow(0 20px 30px rgb(0 0 0 / 50%));
+}
+
+.cdk-drag-animating,
+.cdk-drop-list-dragging app-to-play-item:not(.cdk-drag-placeholder) {
+  transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+app-to-play-item.is-featured {
+  margin-bottom: 10px;
+}

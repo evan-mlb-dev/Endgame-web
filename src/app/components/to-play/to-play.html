@@ -1,19 +1,47 @@
-<div class="game-grid" [class]="'game-grid size-' + cardSizeBacklog">
-  @if (games; as gamesList) {
-    @for (game of gamesList; track game.id; let i = $index) {
-      <app-game-card
-        [style.view-transition-name]="'card-' + game.id"
-        class="stagger-item"
-        [style.--i]="i"
-        [game]="game"
-        [size]="cardSizeBacklog"
-        [removable]="true"
-        [isRemoving]="busyIds().has(game.id)"
-        (removeFromList)="onRemoveGame($event)"
+<section class="queue">
+  @if (games?.length) {
+    <header class="queue-summary">
+      <span class="queue-summary-count"
+        >{{ games!.length }}
+        {{ games!.length > 1 ? "games" : "game" }} queued</span
       >
-      </app-game-card>
-    } @empty {
-      <p>Empty list.</p>
-    }
+      <span class="queue-summary-total">
+        <span class="material-symbols-outlined">schedule</span>
+        ~{{ formatHours(totalSeconds()) }} to clear
+      </span>
+      @if (unknownCount()) {
+        <span class="queue-summary-note"
+          >{{ unknownCount() }} without time estimate</span
+        >
+      }
+    </header>
   }
-</div>
+
+  <div
+    class="queue-list"
+    cdkDropList
+    cdkDropListOrientation="vertical"
+    (cdkDropListDropped)="onDrop($event)"
+  >
+    @for (game of orderedGames(); track game.id; let i = $index) {
+      <app-to-play-item
+        cdkDrag
+        [cdkDragData]="game"
+        [style.view-transition-name]="'card-' + game.id"
+        [game]="game"
+        [rank]="i + 1"
+        [featured]="i === 0"
+        [goal]="goalOf(game.id)"
+        [seconds]="secondsFor(game)"
+        [busy]="busyIds().has(game.id)"
+        (goalChange)="onGoalChange(game.id, $event)"
+        (start)="onStart(game.id)"
+        (remove)="onRemoveGame(game.id)"
+      >
+        <div class="queue-placeholder" *cdkDragPlaceholder></div>
+      </app-to-play-item>
+    } @empty {
+      <p class="queue-empty">Empty list.</p>
+    }
+  </div>
+</section>

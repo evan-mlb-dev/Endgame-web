@@ -1,0 +1,412 @@
+:host {
+  display: block;
+}
+
+.queue-item {
+  position: relative;
+
+  overflow: hidden;
+  display: grid;
+  grid-template-areas: "handle rank cover info goal time actions";
+  grid-template-columns: 28px 44px 96px minmax(0, 1fr) auto 84px auto;
+  gap: 14px;
+  align-items: center;
+
+  min-height: 72px;
+  padding: 8px 14px 8px 6px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+
+  opacity: 0;
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-card);
+
+  transition:
+    opacity 0.3s ease-out,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+
+  &.is-loaded {
+    opacity: 1;
+  }
+
+  &:hover {
+    border-color: rgb(120 105 255 / 45%);
+
+    .queue-handle {
+      opacity: 1;
+    }
+  }
+}
+
+.queue-handle {
+  cursor: grab;
+
+  display: flex;
+  grid-area: handle;
+  align-items: center;
+  justify-content: center;
+
+  width: 28px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+
+  color: var(--text-muted);
+
+  opacity: 0.4;
+  background: none;
+
+  transition:
+    opacity 0.2s ease,
+    color 0.2s ease;
+
+  &:hover {
+    color: var(--text-primary);
+  }
+
+  &:active {
+    cursor: grabbing;
+  }
+
+  &:focus-visible {
+    opacity: 1;
+  }
+}
+
+.queue-rank {
+  grid-area: rank;
+
+  font-family: Orbitron, sans-serif;
+  font-size: 1rem;
+  color: var(--color-toplay);
+  text-align: center;
+}
+
+.queue-cover {
+  position: relative;
+
+  overflow: hidden;
+  grid-area: cover;
+
+  height: 54px;
+  border-radius: 8px;
+
+  background: var(--bg-card);
+
+  img {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+  }
+}
+
+.queue-info {
+  display: flex;
+  grid-area: info;
+  gap: 10px;
+  align-items: center;
+
+  min-width: 0;
+}
+
+.queue-title {
+  overflow: hidden;
+
+  margin: 0;
+
+  font-family: Orbitron, sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.queue-year {
+  flex-shrink: 0;
+
+  padding: 2px 8px;
+  border-radius: 999px;
+
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-muted);
+
+  background: var(--fill-soft);
+}
+
+.queue-goal {
+  display: flex;
+  grid-area: goal;
+
+  padding: 3px;
+  border-radius: 10px;
+
+  background: var(--fill-subtle);
+}
+
+.queue-goal-option {
+  cursor: pointer;
+
+  display: flex;
+  gap: 4px;
+  align-items: center;
+
+  padding: 5px 10px;
+  border: none;
+  border-radius: 8px;
+
+  font-family: Rajdhani, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-muted);
+
+  background: none;
+
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease;
+
+  .material-symbols-outlined {
+    font-size: 18px;
+  }
+
+  &:hover:not(:disabled, .selected) {
+    color: var(--text-primary);
+  }
+
+  &.selected {
+    color: #fff;
+    background: var(--color-toplay);
+  }
+
+  &:disabled {
+    cursor: wait;
+  }
+}
+
+.queue-time {
+  display: flex;
+  grid-area: time;
+  gap: 6px;
+  align-items: center;
+  justify-content: flex-end;
+
+  font-family: Orbitron, sans-serif;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  white-space: nowrap;
+
+  .material-symbols-outlined {
+    font-size: 18px;
+    color: var(--text-muted);
+  }
+
+  &.is-loading {
+    opacity: 0.4;
+  }
+}
+
+.queue-actions {
+  display: flex;
+  grid-area: actions;
+  gap: 8px;
+}
+
+.queue-action {
+  cursor: pointer;
+
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 36px;
+  height: 36px;
+  padding: 0 8px;
+  border: none;
+  border-radius: 8px;
+
+  font-family: Rajdhani, sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+
+  transition:
+    transform 0.15s ease,
+    filter 0.15s ease,
+    background-color 0.2s ease;
+
+  .material-symbols-outlined {
+    font-size: 22px;
+  }
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+  }
+
+  &:disabled {
+    cursor: wait;
+    opacity: 0.6;
+  }
+
+  &.start {
+    color: #fff;
+    background: var(--color-playing);
+  }
+
+  &.remove {
+    color: var(--text-primary);
+    background: var(--bg-surface-raised);
+
+    &:hover:not(:disabled) {
+      color: #fff;
+      background: #b3263e;
+    }
+  }
+}
+
+.queue-item.featured {
+  grid-template:
+    "cover rank rank" auto "cover info info" auto "cover goal time" 1fr "cover actions actions" auto / minmax(220px, 40%) 1fr auto;
+  gap: 12px 20px;
+
+  min-height: 240px;
+  padding: 0 22px 0 0;
+  border-color: rgb(120 105 255 / 45%);
+  border-radius: 16px;
+
+  box-shadow:
+    0 0 20px rgb(120 105 255 / 20%),
+    var(--shadow-card);
+
+  .queue-handle {
+    position: absolute;
+    z-index: 2;
+    top: 10px;
+    left: 10px;
+
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+
+    color: #fff;
+
+    background: rgb(0 0 0 / 55%);
+  }
+
+  .queue-rank {
+    padding-top: 20px;
+
+    font-size: 0.85rem;
+    text-align: left;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+
+  .queue-cover {
+    align-self: stretch;
+    height: auto;
+    min-height: 240px;
+    border-radius: 0;
+
+    &::after {
+      pointer-events: none;
+      content: "";
+
+      position: absolute;
+      inset: 0;
+
+      background: linear-gradient(
+        to right,
+        transparent 55%,
+        var(--bg-surface) 100%
+      );
+    }
+  }
+
+  .queue-info {
+    flex-wrap: wrap;
+    align-self: start;
+  }
+
+  .queue-title {
+    font-size: 1.5rem;
+    white-space: normal;
+  }
+
+  .queue-goal {
+    place-self: end start;
+  }
+
+  .queue-time {
+    align-self: end;
+    font-size: 1.3rem;
+
+    .material-symbols-outlined {
+      font-size: 22px;
+    }
+  }
+
+  .queue-actions {
+    padding-bottom: 20px;
+
+    .start {
+      flex: 1;
+      height: 44px;
+      font-size: 1.1rem;
+    }
+
+    .remove {
+      min-width: 44px;
+      height: 44px;
+    }
+  }
+}
+
+@media (width <= 800px) {
+  .queue-item:not(.featured) {
+    grid-template-areas:
+      "handle rank cover info info"
+      "handle rank cover goal time"
+      "handle rank cover actions actions";
+    grid-template-columns: 24px 36px 80px auto 1fr;
+    row-gap: 6px;
+  }
+
+  .queue-item.featured {
+    grid-template:
+      "cover cover" auto
+      "rank rank" auto
+      "info info" auto
+      "goal time" auto
+      "actions actions" auto / 1fr auto;
+    padding: 0;
+
+    > :not(.queue-cover, .queue-handle) {
+      margin: 0 16px;
+    }
+
+    .queue-cover {
+      min-height: 180px;
+
+      &::after {
+        background: linear-gradient(
+          to bottom,
+          transparent 55%,
+          var(--bg-surface) 100%
+        );
+      }
+    }
+
+    .queue-rank {
+      padding-top: 0;
+    }
+  }
+}
