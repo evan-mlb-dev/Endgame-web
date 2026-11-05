@@ -1,19 +1,43 @@
-<div class="game-grid" [class]="'game-grid size-' + cardSizeBacklog">
-  @if (games; as gamesList) {
-    @for (game of gamesList; track game.id; let i = $index) {
-      <app-game-card
-        [style.view-transition-name]="'card-' + game.id"
-        class="stagger-item"
-        [style.--i]="i"
-        [game]="game"
-        [size]="cardSizeBacklog"
-        [removable]="true"
-        [isRemoving]="busyIds().has(game.id)"
-        (removeFromList)="onRemoveGame($event)"
-      >
-      </app-game-card>
-    } @empty {
-      <p>Empty list.</p>
-    }
+<section class="trophies">
+  @if (games?.length) {
+    <header class="trophies-stats">
+      <div class="trophies-stat">
+        <span class="trophies-stat-value">{{ games!.length }}</span>
+        <span class="trophies-stat-label">Games finished</span>
+      </div>
+      <div class="trophies-stat">
+        <span class="trophies-stat-value"
+          >~{{ formatHours(totalSeconds()) }}</span
+        >
+        <span class="trophies-stat-label">Played</span>
+      </div>
+    </header>
   }
-</div>
+
+  @for (group of monthGroups(); track group.key) {
+    <div class="trophies-month">
+      <h2 class="trophies-month-title">
+        <span>{{ group.label }}</span>
+        <span class="trophies-month-count"
+          >{{ group.games.length }}
+          {{ group.games.length > 1 ? "games" : "game" }}</span
+        >
+      </h2>
+      <div class="trophies-grid">
+        @for (game of group.games; track game.id) {
+          <app-ended-card
+            [style.view-transition-name]="'card-' + game.id"
+            [game]="game"
+            [completedAt]="completedAtOf(game.id)"
+            [busy]="busyIds().has(game.id)"
+            (completedAtChange)="onCompletedAtChange(game.id, $event)"
+            (replay)="onReplay(game.id)"
+            (remove)="onRemoveGame(game.id)"
+          ></app-ended-card>
+        }
+      </div>
+    </div>
+  } @empty {
+    <p class="trophies-empty">Empty list.</p>
+  }
+</section>

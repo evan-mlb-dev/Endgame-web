@@ -1,0 +1,77 @@
+<article
+  class="trophy"
+  [class.is-loaded]="imageLoaded() || !game().backgroundImage"
+>
+  <div class="trophy-cover">
+    @if (game().backgroundImage) {
+      <img
+        [src]="game().backgroundImage"
+        [alt]="game().name"
+        draggable="false"
+        (load)="imageLoaded.set(true)"
+        (error)="imageLoaded.set(true)"
+      />
+    }
+  </div>
+
+  <span class="trophy-badge">
+    <span class="material-symbols-outlined">check_box</span>
+    Completed
+  </span>
+
+  <div class="trophy-actions">
+    <button
+      type="button"
+      class="trophy-action replay"
+      title="Play again"
+      aria-label="Play again"
+      [disabled]="busy()"
+      (click)="replay.emit()"
+    >
+      <span class="material-symbols-outlined">replay</span>
+    </button>
+    <button
+      type="button"
+      class="trophy-action remove"
+      title="Remove from list"
+      aria-label="Remove from list"
+      [disabled]="busy()"
+      (click)="remove.emit()"
+    >
+      <span class="material-symbols-outlined">delete</span>
+    </button>
+  </div>
+
+  <div class="trophy-body">
+    <div class="trophy-heading">
+      <h3 class="trophy-title">{{ game().name }}</h3>
+      <span class="trophy-year">{{ game().releasedYear }}</span>
+    </div>
+
+    <button
+      type="button"
+      class="trophy-date"
+      [class.is-empty]="!formattedDate()"
+      [disabled]="busy()"
+      [title]="
+        formattedDate() ? 'Change completion date' : 'Add completion date'
+      "
+      (click)="openPicker(picker)"
+    >
+      <span class="material-symbols-outlined">event</span>
+      <span>{{
+        formattedDate() ? "Finished " + formattedDate() : "Add date"
+      }}</span>
+    </button>
+    <input
+      #picker
+      class="trophy-date-input"
+      type="date"
+      tabindex="-1"
+      aria-hidden="true"
+      [max]="today"
+      [value]="completedAt() ?? ''"
+      (change)="onDatePicked($event)"
+    />
+  </div>
+</article>
