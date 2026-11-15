@@ -99,7 +99,7 @@ export class UserGameService {
   getUserGames(status?: GameStatus | null): Observable<UserGamesMap> {
     let params = new HttpParams();
     if (status) {
-      params = params;
+      params = params.set('status', status);
     }
     return this.http.get<UserGamesMap>(`${this.BASE_URL}`, {
       params,

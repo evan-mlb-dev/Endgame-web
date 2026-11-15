@@ -1,5 +1,8 @@
-import { HttpInterceptorFn } from '@angular/common/http';
+import { HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
+import { inject } from '@angular/core';
 import { Session } from '@app/models/session';
+import { AuthService } from '@app/services/authService';
+import { catchError, throwError } from 'rxjs';
 
 function isTokenExpired(token: string): boolean {
   try {
@@ -22,17 +25,15 @@ function isTokenExpired(token: string): boolean {
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const rawJson = localStorage.getItem('userSession');
 
-  if (!rawJson) {
-    console.warn('No session found in localStorage');
-  } else {
+  if (rawJson) {
     const session: Session | null = Session.fromRawJson(rawJson);
     const token = session?.token;
 
     if (token) {
-      if (isTokenExpired(token)) {
-        console.warn('Token JWT expiré. Nettoyage de la session.');
-        localStorage.removeItem('userSession');
+      const authService = inject(AuthService);
 
+      if (isTokenExpired(token)) {
+        authService.logout();
         return next(req);
       }
 
@@ -41,7 +42,17 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
           Authorization: `Bearer ${token}`,
         },
       });
-      return next(authReq);
+      return next(authReq).pipe(
+        catchError((error: unknown) => {
+          if (
+            error instanceof HttpErrorResponse &&
+            (error.status === 401 || error.status === 403)
+          ) {
+            authService.logout();
+          }
+          return throwError(() => error);
+        }),
+      );
     }
   }
 
