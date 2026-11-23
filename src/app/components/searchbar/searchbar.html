@@ -1,12 +1,69 @@
 <div class="searchbar">
-  <span class="search-icon material-symbols-outlined">search</span>
+  <label class="searchbar-field searchbar-games">
+    <span class="search-icon material-symbols-outlined">search</span>
+    <input
+      id="query"
+      class="input"
+      type="search"
+      placeholder="Search games..."
+      name="searchbar"
+      aria-label="Search games"
+      (input)="onInputChange($event)"
+    />
+  </label>
 
-  <input
-    id="query"
-    class="input"
-    type="search"
-    placeholder="Search..."
-    name="searchbar"
-    (input)="onInputChange($event)"
-  />
+  <span class="searchbar-divider" aria-hidden="true"></span>
+
+  <label class="searchbar-field searchbar-filters">
+    <span class="search-icon material-symbols-outlined">sell</span>
+    <input
+      #filterInput
+      class="input"
+      type="search"
+      placeholder="Add a genre or tag..."
+      name="filter-search"
+      autocomplete="off"
+      role="combobox"
+      aria-label="Add a genre or tag"
+      aria-controls="filter-suggestions"
+      [attr.aria-expanded]="open() && suggestions().length > 0"
+      [value]="filterQuery()"
+      (input)="onFilterInput($event)"
+      (keydown)="onFilterKeydown($event)"
+      (focus)="onFilterFocus()"
+    />
+  </label>
+
+  @if (open() && filterQuery().trim().length > 0) {
+    <ul id="filter-suggestions" class="searchbar-suggestions" role="listbox">
+      @for (
+        suggestion of suggestions();
+        track suggestion.kind + suggestion.name;
+        let i = $index
+      ) {
+        <li
+          role="option"
+          class="searchbar-suggestion"
+          [class.highlighted]="i === highlighted()"
+          [attr.aria-selected]="i === highlighted()"
+          (mouseenter)="highlighted.set(i)"
+          (mousedown)="$event.preventDefault()"
+          (click)="select(suggestion, filterInput)"
+        >
+          <span
+            class="searchbar-suggestion-kind"
+            [class]="'searchbar-suggestion-kind ' + suggestion.kind"
+          >
+            {{ suggestion.kind }}
+          </span>
+          <span class="searchbar-suggestion-name">{{ suggestion.name }}</span>
+          <span class="searchbar-suggestion-count">{{
+            suggestion.count | number
+          }}</span>
+        </li>
+      } @empty {
+        <li class="searchbar-suggestion-empty">No genre or tag found</li>
+      }
+    </ul>
+  }
 </div>

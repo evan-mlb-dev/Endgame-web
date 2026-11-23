@@ -1,6 +1,7 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Game } from '@app/models/game';
+import { ExploreQuery, GameFilters, GamePage } from '@app/models/game-filters';
 import { TimeToBeat } from '@app/models/time-to-beat';
 import { Observable, of } from 'rxjs';
 import { environment } from '../../environments/environment';
@@ -25,6 +26,30 @@ export class GameService {
   searchGames(name: string): Observable<any[]> {
     const params = new HttpParams().set('name', name);
     return this.http.get<any[]>(this.API_SEARCH_GAME, { params });
+  }
+
+  getFilters(): Observable<GameFilters> {
+    return this.http.get<GameFilters>(`${this.BASE_URL}/filters`);
+  }
+
+  searchFilters(query: string): Observable<GameFilters> {
+    const params = new HttpParams().set('q', query);
+    return this.http.get<GameFilters>(`${this.BASE_URL}/filters/search`, {
+      params,
+    });
+  }
+
+  explore(query: ExploreQuery): Observable<GamePage> {
+    let params = new HttpParams()
+      .set('sort', query.sort)
+      .set('page', query.page)
+      .set('size', query.size);
+    if (query.name) {
+      params = params.set('name', query.name);
+    }
+    query.genres.forEach((genre) => (params = params.append('genres', genre)));
+    query.tags.forEach((tag) => (params = params.append('tags', tag)));
+    return this.http.get<GamePage>(`${this.BASE_URL}/explore`, { params });
   }
 
   getTimeToBeat(gameId: number): Observable<TimeToBeat> {

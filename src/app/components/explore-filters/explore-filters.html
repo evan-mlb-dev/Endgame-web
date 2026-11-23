@@ -1,0 +1,115 @@
+<div class="filters">
+  <div class="filters-bar">
+    <div class="filters-main">
+      <div class="filters-toggles">
+        <button
+          type="button"
+          class="filters-toggle"
+          [class.open]="openPanel() === 'genres'"
+          [attr.aria-expanded]="openPanel() === 'genres'"
+          (click)="togglePanel('genres')"
+        >
+          <span class="material-symbols-outlined">tune</span>
+          Genres
+          @if (genres().length > 0) {
+            <span class="filters-count">{{ genres().length }}</span>
+          }
+          <span class="material-symbols-outlined filters-chevron"
+            >expand_more</span
+          >
+        </button>
+
+        <button
+          type="button"
+          class="filters-toggle"
+          [class.open]="openPanel() === 'tags'"
+          [attr.aria-expanded]="openPanel() === 'tags'"
+          (click)="togglePanel('tags')"
+        >
+          <span class="material-symbols-outlined">sell</span>
+          Tags
+          @if (tags().length > 0) {
+            <span class="filters-count">{{ tags().length }}</span>
+          }
+          <span class="material-symbols-outlined filters-chevron"
+            >expand_more</span
+          >
+        </button>
+      </div>
+
+      <div class="filters-sort" role="radiogroup" aria-label="Sort">
+        @for (option of sorts; track option.value) {
+          <button
+            type="button"
+            role="radio"
+            class="filters-sort-option"
+            [class.active]="sort() === option.value"
+            [attr.aria-checked]="sort() === option.value"
+            (click)="sortChange.emit(option.value)"
+          >
+            {{ option.label }}
+          </button>
+        }
+      </div>
+
+      <div class="filters-summary">
+        @if (total() !== null) {
+          <span class="filters-total">{{ total() | number }} games</span>
+        }
+        @if (hasActiveFilters()) {
+          <button type="button" class="filters-clear" (click)="onClear()">
+            <span class="material-symbols-outlined">close</span>
+            Clear
+          </button>
+        }
+      </div>
+    </div>
+
+    @if (openPanel()) {
+      <div
+        class="filters-panel"
+        role="group"
+        [attr.aria-label]="openPanel() === 'genres' ? 'Genres' : 'Tags'"
+      >
+        @for (option of panelOptions(); track option.name) {
+          <button
+            type="button"
+            class="chip"
+            [class.active]="isSelected(option.name)"
+            [attr.aria-pressed]="isSelected(option.name)"
+            (click)="toggleOption(option.name)"
+          >
+            {{ option.name }}
+          </button>
+        }
+      </div>
+    }
+  </div>
+
+  @if (genres().length > 0 || tags().length > 0) {
+    <div class="filters-active" aria-label="Active filters">
+      @for (genre of genres(); track genre) {
+        <button
+          type="button"
+          class="chip chip-active"
+          [attr.aria-label]="'Remove ' + genre"
+          (click)="toggleGenre(genre)"
+        >
+          {{ genre }}
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      }
+      @for (tag of tags(); track tag) {
+        <button
+          type="button"
+          class="chip chip-active chip-tag"
+          [attr.aria-label]="'Remove ' + tag"
+          (click)="toggleTag(tag)"
+        >
+          {{ tag }}
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      }
+    </div>
+  }
+</div>

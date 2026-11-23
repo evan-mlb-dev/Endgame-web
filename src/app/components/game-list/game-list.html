@@ -1,7 +1,27 @@
 <div class="sticky-top-searchbar" [class.scrolled]="isScrolled()">
-  <app-searchbar class="searchbar-container" (searchChange)="onSearch($event)">
+  <app-searchbar
+    class="searchbar-container"
+    [genres]="genres()"
+    [tags]="tags()"
+    (searchChange)="onSearch($event)"
+    (genreAdd)="addGenre($event)"
+    (tagAdd)="addTag($event)"
+  >
   </app-searchbar>
 </div>
+
+<app-explore-filters
+  class="explore-filters"
+  [filters]="filters()"
+  [genres]="genres()"
+  [tags]="tags()"
+  [sort]="sort()"
+  [total]="exploreMode() ? total() : null"
+  (genresChange)="onGenresChange($event)"
+  (tagsChange)="onTagsChange($event)"
+  (sortChange)="onSortChange($event)"
+  (clear)="clearFilters()"
+></app-explore-filters>
 
 <div class="game-grid" [class]="'game-grid size-' + cardSize()">
   @for (game of games(); track game.id; let i = $index) {
@@ -9,13 +29,21 @@
       [style.view-transition-name]="'card-' + game.id"
       class="stagger-item"
       [class.animate-slide]="idBeingDeleted() === game.id"
-      [style.--i]="i"
+      [style.--i]="i % 40"
       [game]="game"
       [size]="cardSize()"
       (remove)="deleteGame($event)"
     >
     </app-game-card>
   } @empty {
-    <p>...</p>
+    @if (!loading()) {
+      <p class="game-list-empty">No games match these filters.</p>
+    }
+  }
+</div>
+
+<div #sentinel class="game-list-sentinel">
+  @if (loading() && games().length > 0) {
+    <span class="game-list-loader"></span>
   }
 </div>
