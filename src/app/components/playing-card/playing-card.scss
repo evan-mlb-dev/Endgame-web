@@ -319,6 +319,26 @@
     background: var(--color-ended);
   }
 
+  &.resume {
+    background: var(--color-playing);
+  }
+
+  &.icon {
+    padding: 8px 10px;
+    color: var(--text-primary);
+    background: var(--bg-surface-raised);
+  }
+
+  &.pause:hover:not(:disabled) {
+    color: #0b0e14;
+    background: #f5b82e;
+  }
+
+  &.drop:hover:not(:disabled) {
+    color: #fff;
+    background: #5c6370;
+  }
+
   &.remove {
     margin-left: auto;
     color: var(--text-primary);
@@ -400,5 +420,45 @@
 @media (hover: none) {
   .playing-card-handle {
     opacity: 1;
+  }
+}
+
+.playing-card.is-paused {
+  .playing-card-cover img {
+    filter: grayscale(0.7) brightness(0.8);
+  }
+
+  &:hover {
+    border-color: rgb(245 184 46 / 35%);
+    box-shadow:
+      0 0 25px rgb(245 184 46 / 25%),
+      var(--shadow-card);
+  }
+}
+
+.playing-card-paused {
+  position: absolute;
+  z-index: 2;
+  top: 12px;
+  left: 12px;
+
+  display: flex;
+  gap: 4px;
+  align-items: center;
+
+  padding: 4px 10px 4px 6px;
+  border-radius: 999px;
+
+  font-family: Rajdhani, sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #0b0e14;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+
+  background: #f5b82e;
+
+  .material-symbols-outlined {
+    font-size: 18px;
   }
 }

@@ -30,6 +30,7 @@ export class PlayingCard implements OnInit {
   game = input.required<Game>();
   progress = input<number>(0);
   busy = input<boolean>(false);
+  paused = input<boolean>(false);
 
   progressChange = output<number>();
   moveTo = output<GameStatus>();

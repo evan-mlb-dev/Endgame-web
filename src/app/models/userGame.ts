@@ -12,6 +12,7 @@ export interface UserGame {
   position?: number | null;
   goal?: GameGoal | null;
   completedAt?: string | null;
+  statusChangedAt?: string | null;
 }
 
 export type UserGamesMap = Partial<Record<GameStatus, UserGame[]>>;

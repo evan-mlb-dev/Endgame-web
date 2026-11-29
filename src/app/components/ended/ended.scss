@@ -10,7 +10,7 @@
 
 .trophies-stats {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 220px));
+  grid-template-columns: repeat(var(--stats, 2), minmax(0, 220px));
   gap: 14px;
   justify-content: center;
 
@@ -100,7 +100,7 @@
 
 @media (width <= 700px) {
   .trophies-stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--stats, 2), minmax(0, 1fr));
   }
 
   .trophies-stat {
@@ -110,4 +110,58 @@
   .trophies-stat-value {
     font-size: 1.2rem;
   }
+}
+
+.trophies-stat.dropped {
+  border-left-color: #5c6370;
+}
+
+.dropped {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.dropped-toggle {
+  cursor: pointer;
+
+  width: 100%;
+  padding: 0;
+  border: none;
+
+  color: var(--text-muted);
+
+  background: transparent;
+
+  &::after {
+    order: 5;
+  }
+
+  .material-symbols-outlined {
+    font-size: 20px;
+  }
+
+  &:hover {
+    color: var(--text-primary);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  &.open .dropped-chevron {
+    transform: rotate(180deg);
+  }
+}
+
+.dropped-count {
+  color: var(--text-muted);
+  background: var(--fill-subtle);
+}
+
+.dropped-chevron {
+  order: 6;
+  transition: transform 0.2s ease;
 }

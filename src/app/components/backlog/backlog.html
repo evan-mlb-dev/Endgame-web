@@ -9,12 +9,14 @@
     } @else if (status() === "COMPLETED") {
       <app-ended
         [games]="gamesEnded()"
+        [droppedGames]="gamesDropped()"
         [uGames]="userGames()"
         [cardSizeBacklog]="cardSizeBacklog()"
       ></app-ended>
     } @else {
       <app-playing
         [games]="gamesPlaying()"
+        [pausedGames]="gamesOnHold()"
         [uGames]="userGames()"
         [cardSizeBacklog]="cardSizeBacklog()"
       ></app-playing>

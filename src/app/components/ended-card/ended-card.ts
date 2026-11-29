@@ -11,6 +11,7 @@ export class EndedCard {
   game = input.required<Game>();
   completedAt = input<string | null>(null);
   busy = input<boolean>(false);
+  dropped = input<boolean>(false);
 
   completedAtChange = output<string>();
   replay = output<void>();

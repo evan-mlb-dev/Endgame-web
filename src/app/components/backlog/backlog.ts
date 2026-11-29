@@ -55,14 +55,17 @@ export class Backlog implements OnInit, OnDestroy {
     this.orderGames(this.userGames()?.PLAYING ?? []),
   );
 
-  gamesEnded = computed(() => {
-    const userGamesData = this.userGames();
-    return this.orderGames([
-      ...(userGamesData?.COMPLETED ?? []),
-      ...(userGamesData?.DROPPED ?? []),
-      ...(userGamesData?.ON_HOLD ?? []),
-    ]);
-  });
+  gamesOnHold = computed(() =>
+    this.orderGames(this.userGames()?.ON_HOLD ?? []),
+  );
+
+  gamesEnded = computed(() =>
+    this.orderGames(this.userGames()?.COMPLETED ?? []),
+  );
+
+  gamesDropped = computed(() =>
+    this.orderGames(this.userGames()?.DROPPED ?? []),
+  );
 
   private orderGames(userGames: UserGame[]): Game[] {
     const gamesById = new Map(this.games().map((game) => [game.id, game]));

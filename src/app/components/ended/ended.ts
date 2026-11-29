@@ -1,4 +1,4 @@
-import { Component, inject, OnChanges, signal } from '@angular/core';
+import { Component, inject, Input, OnChanges, signal } from '@angular/core';
 import { Game } from '@app/models/game';
 import { GameStatus } from '@app/models/game-status.enum';
 import { TimeToBeatStore } from '@app/services/timeToBeatStore';
@@ -14,6 +14,10 @@ import { EndedCard } from '../ended-card/ended-card';
 })
 export class Ended extends BaseBacklogList implements OnChanges {
   private timeToBeat = inject(TimeToBeatStore);
+
+  @Input() droppedGames: Game[] = [];
+
+  public droppedOpen = signal(false);
   private dateOverrides = signal<ReadonlyMap<number, string | null>>(new Map());
 
   public formatHours = formatHours;
@@ -28,6 +32,21 @@ export class Ended extends BaseBacklogList implements OnChanges {
     return (
       this.uGames?.COMPLETED?.find((userGame) => userGame.gameId === gameId)
         ?.completedAt ?? null
+    );
+  }
+
+  droppedAtOf(gameId: number): string | null {
+    return (
+      this.uGames?.DROPPED?.find((userGame) => userGame.gameId === gameId)
+        ?.statusChangedAt ?? null
+    );
+  }
+
+  sortedDropped(): Game[] {
+    return [...this.droppedGames].sort((a, b) =>
+      (this.droppedAtOf(b.id) ?? '').localeCompare(
+        this.droppedAtOf(a.id) ?? '',
+      ),
     );
   }
 

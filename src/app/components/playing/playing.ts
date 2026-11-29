@@ -3,7 +3,8 @@ import {
   CdkDragPlaceholder,
   CdkDropList,
 } from '@angular/cdk/drag-drop';
-import { Component, signal } from '@angular/core';
+import { Component, Input, signal } from '@angular/core';
+import { Game } from '@app/models/game';
 import { BaseBacklogList } from '../backlog-list/base-backlog-list';
 import { PlayingCard } from '../playing-card/playing-card';
 
@@ -14,13 +15,17 @@ import { PlayingCard } from '../playing-card/playing-card';
   styleUrl: './playing.scss',
 })
 export class Playing extends BaseBacklogList {
+  @Input() pausedGames: Game[] = [];
+
+  public pausedOpen = signal(true);
   private progressOverrides = signal<ReadonlyMap<number, number>>(new Map());
 
   progressOf(gameId: number): number {
     return (
       this.progressOverrides().get(gameId) ??
-      this.uGames?.PLAYING?.find((userGame) => userGame.gameId === gameId)
-        ?.progress ??
+      [...(this.uGames?.PLAYING ?? []), ...(this.uGames?.ON_HOLD ?? [])].find(
+        (userGame) => userGame.gameId === gameId,
+      )?.progress ??
       0
     );
   }

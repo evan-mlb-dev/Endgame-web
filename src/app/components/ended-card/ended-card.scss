@@ -270,3 +270,34 @@
 
   opacity: 0;
 }
+
+.trophy-date.is-static {
+  cursor: default;
+
+  .material-symbols-outlined {
+    color: var(--text-muted);
+  }
+}
+
+.trophy.is-dropped {
+  border-color: var(--border-subtle);
+
+  .trophy-cover img {
+    filter: grayscale(1) brightness(0.75);
+  }
+
+  .trophy-badge {
+    color: #fff;
+    background: #5c6370;
+    box-shadow: none;
+  }
+
+  &:hover {
+    border-color: var(--border-input-hover);
+    box-shadow: var(--shadow-card);
+
+    .trophy-cover img {
+      filter: grayscale(0.3) brightness(0.9);
+    }
+  }
+}

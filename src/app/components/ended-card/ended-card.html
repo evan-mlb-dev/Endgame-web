@@ -1,5 +1,6 @@
 <article
   class="trophy"
+  [class.is-dropped]="dropped()"
   [class.is-loaded]="imageLoaded() || !game().backgroundImage"
 >
   <div class="trophy-cover">
@@ -15,8 +16,13 @@
   </div>
 
   <span class="trophy-badge">
-    <span class="material-symbols-outlined">check_box</span>
-    Completed
+    @if (dropped()) {
+      <span class="material-symbols-outlined">block</span>
+      Dropped
+    } @else {
+      <span class="material-symbols-outlined">check_box</span>
+      Completed
+    }
   </span>
 
   <div class="trophy-actions">
@@ -48,30 +54,39 @@
       <span class="trophy-year">{{ game().releasedYear }}</span>
     </div>
 
-    <button
-      type="button"
-      class="trophy-date"
-      [class.is-empty]="!formattedDate()"
-      [disabled]="busy()"
-      [title]="
-        formattedDate() ? 'Change completion date' : 'Add completion date'
-      "
-      (click)="openPicker(picker)"
-    >
-      <span class="material-symbols-outlined">event</span>
-      <span>{{
-        formattedDate() ? "Finished " + formattedDate() : "Add date"
-      }}</span>
-    </button>
-    <input
-      #picker
-      class="trophy-date-input"
-      type="date"
-      tabindex="-1"
-      aria-hidden="true"
-      [max]="today"
-      [value]="completedAt() ?? ''"
-      (change)="onDatePicked($event)"
-    />
+    @if (dropped()) {
+      @if (formattedDate()) {
+        <span class="trophy-date is-static">
+          <span class="material-symbols-outlined">event</span>
+          <span>Dropped {{ formattedDate() }}</span>
+        </span>
+      }
+    } @else {
+      <button
+        type="button"
+        class="trophy-date"
+        [class.is-empty]="!formattedDate()"
+        [disabled]="busy()"
+        [title]="
+          formattedDate() ? 'Change completion date' : 'Add completion date'
+        "
+        (click)="openPicker(picker)"
+      >
+        <span class="material-symbols-outlined">event</span>
+        <span>{{
+          formattedDate() ? "Finished " + formattedDate() : "Add date"
+        }}</span>
+      </button>
+      <input
+        #picker
+        class="trophy-date-input"
+        type="date"
+        tabindex="-1"
+        aria-hidden="true"
+        [max]="today"
+        [value]="completedAt() ?? ''"
+        (change)="onDatePicked($event)"
+      />
+    }
   </div>
 </article>

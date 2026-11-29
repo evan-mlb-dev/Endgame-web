@@ -1,6 +1,9 @@
 <section class="trophies">
   @if (games?.length) {
-    <header class="trophies-stats">
+    <header
+      class="trophies-stats"
+      [style.--stats]="droppedGames.length ? 3 : 2"
+    >
       <div class="trophies-stat">
         <span class="trophies-stat-value">{{ games!.length }}</span>
         <span class="trophies-stat-label">Games finished</span>
@@ -11,6 +14,12 @@
         >
         <span class="trophies-stat-label">Played</span>
       </div>
+      @if (droppedGames.length) {
+        <div class="trophies-stat dropped">
+          <span class="trophies-stat-value">{{ droppedGames.length }}</span>
+          <span class="trophies-stat-label">Dropped</span>
+        </div>
+      }
     </header>
   }
 
@@ -39,5 +48,42 @@
     </div>
   } @empty {
     <p class="trophies-empty">Empty list.</p>
+  }
+
+  @if (droppedGames.length) {
+    <div class="dropped">
+      <button
+        type="button"
+        class="trophies-month-title dropped-toggle"
+        [class.open]="droppedOpen()"
+        [attr.aria-expanded]="droppedOpen()"
+        (click)="droppedOpen.set(!droppedOpen())"
+      >
+        <span class="material-symbols-outlined">block</span>
+        <span>Dropped</span>
+        <span class="trophies-month-count dropped-count">{{
+          droppedGames.length
+        }}</span>
+        <span class="material-symbols-outlined dropped-chevron"
+          >expand_more</span
+        >
+      </button>
+
+      @if (droppedOpen()) {
+        <div class="trophies-grid">
+          @for (game of sortedDropped(); track game.id) {
+            <app-ended-card
+              [style.view-transition-name]="'card-' + game.id"
+              [game]="game"
+              [dropped]="true"
+              [completedAt]="droppedAtOf(game.id)"
+              [busy]="busyIds().has(game.id)"
+              (replay)="onReplay(game.id)"
+              (remove)="onRemoveGame(game.id)"
+            ></app-ended-card>
+          }
+        </div>
+      }
+    </div>
   }
 </section>

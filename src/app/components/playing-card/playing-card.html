@@ -1,14 +1,25 @@
-<article class="playing-card" [class.is-loaded]="imageLoaded()">
+<article
+  class="playing-card"
+  [class.is-loaded]="imageLoaded()"
+  [class.is-paused]="paused()"
+>
   <div class="playing-card-cover">
-    <button
-      type="button"
-      class="playing-card-handle"
-      cdkDragHandle
-      aria-label="Drag to reorder"
-      title="Drag to reorder"
-    >
-      <span class="material-symbols-outlined">drag_indicator</span>
-    </button>
+    @if (paused()) {
+      <span class="playing-card-paused">
+        <span class="material-symbols-outlined">pause</span>
+        On hold
+      </span>
+    } @else {
+      <button
+        type="button"
+        class="playing-card-handle"
+        cdkDragHandle
+        aria-label="Drag to reorder"
+        title="Drag to reorder"
+      >
+        <span class="material-symbols-outlined">drag_indicator</span>
+      </button>
+    }
     @if (game().backgroundImage) {
       <img
         [src]="game().backgroundImage"
@@ -79,15 +90,27 @@
     </div>
 
     <div class="playing-card-actions">
-      <button
-        type="button"
-        class="playing-card-action to-play"
-        [disabled]="busy()"
-        (click)="moveTo.emit(GameStatus.TO_PLAY)"
-      >
-        <span class="material-symbols-outlined">calendar_add_on</span>
-        <span>To play</span>
-      </button>
+      @if (paused()) {
+        <button
+          type="button"
+          class="playing-card-action resume"
+          [disabled]="busy()"
+          (click)="moveTo.emit(GameStatus.PLAYING)"
+        >
+          <span class="material-symbols-outlined">play_arrow</span>
+          <span>Resume</span>
+        </button>
+      } @else {
+        <button
+          type="button"
+          class="playing-card-action to-play"
+          [disabled]="busy()"
+          (click)="moveTo.emit(GameStatus.TO_PLAY)"
+        >
+          <span class="material-symbols-outlined">calendar_add_on</span>
+          <span>To play</span>
+        </button>
+      }
       <button
         type="button"
         class="playing-card-action ended"
@@ -96,6 +119,28 @@
       >
         <span class="material-symbols-outlined">check_box</span>
         <span>Ended</span>
+      </button>
+      @if (!paused()) {
+        <button
+          type="button"
+          class="playing-card-action icon pause"
+          aria-label="Put on hold"
+          title="Put on hold"
+          [disabled]="busy()"
+          (click)="moveTo.emit(GameStatus.ON_HOLD)"
+        >
+          <span class="material-symbols-outlined">pause</span>
+        </button>
+      }
+      <button
+        type="button"
+        class="playing-card-action icon drop"
+        aria-label="Drop this game"
+        title="Drop this game"
+        [disabled]="busy()"
+        (click)="moveTo.emit(GameStatus.DROPPED)"
+      >
+        <span class="material-symbols-outlined">block</span>
       </button>
       <button
         type="button"
