@@ -54,6 +54,7 @@ export class GameList implements OnInit, AfterViewInit {
   hasNext = signal(false);
   total = signal<number | null>(null);
   loading = signal(false);
+  refreshing = signal(false);
   idBeingDeleted = signal<number | null>(null);
   cardSize = signal<CardSize>('large');
   isScrolled = signal<boolean>(false);
@@ -106,6 +107,7 @@ export class GameList implements OnInit, AfterViewInit {
     this.page.set(0);
     this.hasNext.set(false);
     this.loading.set(true);
+    this.refreshing.set(true);
 
     const request: Observable<PageResult> =
       this.exploreMode() || searchTerm.length === 0
@@ -180,6 +182,7 @@ export class GameList implements OnInit, AfterViewInit {
     request.subscribe({
       next: (result) => {
         if (id !== this.requestId) return;
+        this.refreshing.set(false);
         const known = new Set(
           append ? this.games().map((game) => game.id) : [],
         );
@@ -196,6 +199,7 @@ export class GameList implements OnInit, AfterViewInit {
       error: (err) => {
         if (id !== this.requestId) return;
         this.loading.set(false);
+        this.refreshing.set(false);
         console.error("Error can't load game list", err);
       },
     });

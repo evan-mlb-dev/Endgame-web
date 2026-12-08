@@ -70,6 +70,15 @@
   }
 }
 
+.game-grid {
+  transition: opacity 0.25s ease;
+
+  &.is-stale {
+    pointer-events: none;
+    opacity: 0.4;
+  }
+}
+
 .explore-filters {
   position: relative;
   z-index: 50;

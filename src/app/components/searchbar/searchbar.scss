@@ -178,6 +178,49 @@
   text-align: center;
 }
 
+.searchbar-progress {
+  pointer-events: none;
+
+  position: absolute;
+  right: 12px;
+  bottom: 0;
+  left: 12px;
+
+  overflow: hidden;
+
+  height: 3px;
+  border-radius: 3px;
+
+  background: var(--fill-subtle);
+
+  &::after {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+
+    width: 35%;
+    border-radius: 3px;
+
+    background: var(--color-accent);
+    box-shadow: 0 0 10px var(--color-accent-soft);
+
+    animation: searchbar-progress 1.1s ease-in-out infinite;
+  }
+}
+
+@keyframes searchbar-progress {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(290%);
+  }
+}
+
 @media (width <= 700px) {
   .searchbar {
     width: 94%;

@@ -3,6 +3,7 @@
     class="searchbar-container"
     [genres]="genres()"
     [tags]="tags()"
+    [loading]="refreshing()"
     (searchChange)="onSearch($event)"
     (genreAdd)="addGenre($event)"
     (tagAdd)="addTag($event)"
@@ -23,7 +24,11 @@
   (clear)="clearFilters()"
 ></app-explore-filters>
 
-<div class="game-grid" [class]="'game-grid size-' + cardSize()">
+<div
+  class="game-grid"
+  [class]="'game-grid size-' + cardSize()"
+  [class.is-stale]="refreshing() && games().length > 0"
+>
   @for (game of games(); track game.id; let i = $index) {
     <app-game-card
       [style.view-transition-name]="'card-' + game.id"

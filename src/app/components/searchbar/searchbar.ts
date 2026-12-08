@@ -33,6 +33,7 @@ export class Searchbar implements OnDestroy {
 
   genres = input<string[]>([]);
   tags = input<string[]>([]);
+  loading = input<boolean>(false);
 
   searchChange = output<string>();
   genreAdd = output<string>();
@@ -42,6 +43,8 @@ export class Searchbar implements OnDestroy {
   results = signal<FilterSuggestion[]>([]);
   open = signal(false);
   highlighted = signal(0);
+  pending = signal(false);
+  busy = computed(() => this.pending() || this.loading());
 
   suggestions = computed(() =>
     this.results().filter((suggestion) =>
@@ -65,7 +68,19 @@ export class Searchbar implements OnDestroy {
   onInputChange(event: Event) {
     const value = (event.target as HTMLInputElement).value;
     clearTimeout(this.searchTimeout);
-    this.searchTimeout = setTimeout(() => this.searchChange.emit(value), 400);
+    this.pending.set(true);
+    this.searchTimeout = setTimeout(() => this.emitSearch(value), 400);
+  }
+
+  onSearchEnter(event: Event) {
+    event.preventDefault();
+    clearTimeout(this.searchTimeout);
+    this.emitSearch((event.target as HTMLInputElement).value);
+  }
+
+  private emitSearch(value: string) {
+    this.pending.set(false);
+    this.searchChange.emit(value);
   }
 
   onFilterInput(event: Event) {

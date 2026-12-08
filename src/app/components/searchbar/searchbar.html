@@ -1,4 +1,4 @@
-<div class="searchbar">
+<div class="searchbar" [class.is-busy]="busy()" [attr.aria-busy]="busy()">
   <label class="searchbar-field searchbar-games">
     <span class="search-icon material-symbols-outlined">search</span>
     <input
@@ -9,6 +9,7 @@
       name="searchbar"
       aria-label="Search games"
       (input)="onInputChange($event)"
+      (keydown.enter)="onSearchEnter($event)"
     />
   </label>
 
@@ -65,5 +66,9 @@
         <li class="searchbar-suggestion-empty">No genre or tag found</li>
       }
     </ul>
+  }
+
+  @if (busy()) {
+    <span class="searchbar-progress" aria-hidden="true"></span>
   }
 </div>
