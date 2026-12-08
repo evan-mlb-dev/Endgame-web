@@ -29,7 +29,7 @@
       [style.view-transition-name]="'card-' + game.id"
       class="stagger-item"
       [class.animate-slide]="idBeingDeleted() === game.id"
-      [style.--i]="i % 40"
+      [style.--i]="i % 25"
       [game]="game"
       [size]="cardSize()"
       (remove)="deleteGame($event)"

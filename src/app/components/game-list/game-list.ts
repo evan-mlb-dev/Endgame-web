@@ -20,7 +20,7 @@ import { CardSize } from '../game-card/cardsize';
 import { GameCard } from '../game-card/game-card';
 import { Searchbar } from '../searchbar/searchbar';
 
-const PAGE_SIZE = 40;
+const PAGE_SIZE = 25;
 
 @Component({
   selector: 'app-game-list',
@@ -112,6 +112,7 @@ export class GameList implements OnInit, AfterViewInit {
           mapped.sort((a, b) => b.rating - a.rating);
         }
         this.games.set(mapped);
+        this.hasNext.set(searchTerm.length === 0 && mapped.length > 0);
         this.loading.set(false);
       },
       error: (err) => {
@@ -123,9 +124,34 @@ export class GameList implements OnInit, AfterViewInit {
   }
 
   loadMore() {
-    if (!this.exploreMode() || !this.hasNext() || this.loading()) return;
+    if (!this.hasNext() || this.loading()) return;
     this.loading.set(true);
-    this.fetchPage(this.page() + 1, this.requestId, true);
+    if (this.exploreMode()) {
+      this.fetchPage(this.page() + 1, this.requestId, true);
+    } else {
+      this.fetchRandom(this.requestId);
+    }
+  }
+
+  private fetchRandom(id: number) {
+    this.gameService.get50Games().subscribe({
+      next: (data) => {
+        if (id !== this.requestId) return;
+        const known = new Set(this.games().map((game) => game.id));
+        const fresh = data
+          .map((gameData) => new Game(gameData))
+          .filter((game) => !known.has(game.id))
+          .sort((a, b) => b.rating - a.rating);
+        this.games.set([...this.games(), ...fresh]);
+        this.hasNext.set(fresh.length > 0);
+        this.loading.set(false);
+      },
+      error: (err) => {
+        if (id !== this.requestId) return;
+        this.loading.set(false);
+        console.error("Error can't load game list", err);
+      },
+    });
   }
 
   private fetchPage(page: number, id: number, append: boolean) {
