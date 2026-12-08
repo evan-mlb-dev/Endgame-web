@@ -41,9 +41,16 @@
     </button>
 
     @if (pausedOpen()) {
-      <div class="playing-list paused-list">
-        @for (game of pausedGames; track game.id) {
+      <div
+        class="playing-list paused-list"
+        cdkDropList
+        cdkDropListOrientation="mixed"
+        (cdkDropListDropped)="onPausedDrop($event)"
+      >
+        @for (game of orderedPaused(); track game.id) {
           <app-playing-card
+            cdkDrag
+            [cdkDragData]="game"
             [style.view-transition-name]="'card-' + game.id"
             [game]="game"
             [paused]="true"
@@ -52,7 +59,9 @@
             (progressChange)="onProgressChange(game.id, $event)"
             (moveTo)="onMoveGame(game.id, $event)"
             (remove)="onRemoveGame(game.id)"
-          ></app-playing-card>
+          >
+            <div class="playing-card-placeholder" *cdkDragPlaceholder></div>
+          </app-playing-card>
         }
       </div>
     }

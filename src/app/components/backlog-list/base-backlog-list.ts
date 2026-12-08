@@ -1,5 +1,11 @@
 import { CdkDragDrop, moveItemInArray } from '@angular/cdk/drag-drop';
-import { Directive, inject, Input, signal } from '@angular/core';
+import {
+  Directive,
+  inject,
+  Input,
+  signal,
+  WritableSignal,
+} from '@angular/core';
 import { Game } from '@app/models/game';
 import { GameStatus } from '@app/models/game-status.enum';
 import { UserGamesMap } from '@app/models/userGame';
@@ -19,8 +25,14 @@ export abstract class BaseBacklogList {
   private orderOverride = signal<number[] | null>(null);
 
   orderedGames(): Game[] {
-    const games = this.games ?? [];
-    const order = this.orderOverride();
+    return this.applyOrder(this.games ?? [], this.orderOverride());
+  }
+
+  onDrop(event: CdkDragDrop<Game[]>): void {
+    this.reorder(this.orderedGames(), event, this.orderOverride);
+  }
+
+  protected applyOrder(games: Game[], order: number[] | null): Game[] {
     if (!order) {
       return games;
     }
@@ -29,21 +41,25 @@ export abstract class BaseBacklogList {
     return [...games].sort((a, b) => rank(a) - rank(b));
   }
 
-  onDrop(event: CdkDragDrop<Game[]>): void {
+  protected reorder(
+    games: Game[],
+    event: CdkDragDrop<Game[]>,
+    override: WritableSignal<number[] | null>,
+  ): void {
     if (event.previousIndex === event.currentIndex) {
       return;
     }
 
-    const gameIds = this.orderedGames().map((game) => game.id);
+    const gameIds = games.map((game) => game.id);
     moveItemInArray(gameIds, event.previousIndex, event.currentIndex);
 
-    const previousOrder = this.orderOverride();
-    this.orderOverride.set(gameIds);
+    const previousOrder = override();
+    override.set(gameIds);
 
     this.userGameService.reorderUserGames(gameIds).subscribe({
       error: (err) => {
         console.error('Error, cant save order', err);
-        this.orderOverride.set(previousOrder);
+        override.set(previousOrder);
       },
     });
   }

@@ -39,7 +39,6 @@ export class ExploreFilters {
   readonly sorts: { value: ExploreSort; label: string }[] = [
     { value: 'rating', label: 'Top rated' },
     { value: 'newest', label: 'Newest' },
-    { value: 'oldest', label: 'Oldest' },
   ];
 
   panelOptions = computed(() => {

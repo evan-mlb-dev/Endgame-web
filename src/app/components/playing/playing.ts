@@ -1,5 +1,6 @@
 import {
   CdkDrag,
+  CdkDragDrop,
   CdkDragPlaceholder,
   CdkDropList,
 } from '@angular/cdk/drag-drop';
@@ -18,7 +19,16 @@ export class Playing extends BaseBacklogList {
   @Input() pausedGames: Game[] = [];
 
   public pausedOpen = signal(true);
+  private pausedOrder = signal<number[] | null>(null);
   private progressOverrides = signal<ReadonlyMap<number, number>>(new Map());
+
+  orderedPaused(): Game[] {
+    return this.applyOrder(this.pausedGames, this.pausedOrder());
+  }
+
+  onPausedDrop(event: CdkDragDrop<Game[]>): void {
+    this.reorder(this.orderedPaused(), event, this.pausedOrder);
+  }
 
   progressOf(gameId: number): number {
     return (

@@ -4,21 +4,20 @@
   [class.is-paused]="paused()"
 >
   <div class="playing-card-cover">
+    <button
+      type="button"
+      class="playing-card-handle"
+      cdkDragHandle
+      aria-label="Drag to reorder"
+      title="Drag to reorder"
+    >
+      <span class="material-symbols-outlined">drag_indicator</span>
+    </button>
     @if (paused()) {
       <span class="playing-card-paused">
         <span class="material-symbols-outlined">pause</span>
         On hold
       </span>
-    } @else {
-      <button
-        type="button"
-        class="playing-card-handle"
-        cdkDragHandle
-        aria-label="Drag to reorder"
-        title="Drag to reorder"
-      >
-        <span class="material-symbols-outlined">drag_indicator</span>
-      </button>
     }
     @if (game().backgroundImage) {
       <img

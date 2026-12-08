@@ -32,6 +32,8 @@
     "@angular/platform-browser": "^20.1.0",
     "@angular/router": "^20.1.0",
     "@react-oauth/google": "^0.13.5",
+    "@vercel/analytics": "^2.0.1",
+    "@vercel/speed-insights": "^2.1.1",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
     "vanilla-tilt": "^1.8.1",
