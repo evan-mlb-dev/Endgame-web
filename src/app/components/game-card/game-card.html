@@ -40,7 +40,9 @@
         [disabled]="isLoading"
         (click)="addGameTo(GameStatus.PLAYING)"
       >
-        <span class="material-symbols-outlined">gamepad</span>
+        <span class="material-symbols-outlined">{{
+          universe.config().playingIcon
+        }}</span>
       </button>
       <button
         class="game-card-button game-card-action-3"

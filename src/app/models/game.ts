@@ -6,6 +6,9 @@ export class Game {
   public rating!: number;
   public playtime?: number;
   public metacritic?: number;
+  public episodes?: number | null;
+  public episodeDuration?: number | null;
+  public format?: string | null;
 
   constructor(init?: Partial<Game>) {
     if (init) {

@@ -15,7 +15,9 @@
         (click)="navigateToStatus('TO_PLAY')"
       >
         <span class="material-symbols-outlined">calendar_add_on</span>
-        <div class="dashboard-item-text">TO PLAY</div>
+        <div class="dashboard-item-text">
+          {{ universe.config().toPlay | uppercase }}
+        </div>
         <div class="dashboard-counter">
           {{ gameCounts.TO_PLAY ? gameCounts.TO_PLAY : 0 }}
         </div>
@@ -36,8 +38,12 @@
         style="--i: 1"
         (click)="navigateToStatus('PLAYING')"
       >
-        <span class="material-symbols-outlined">gamepad</span>
-        <div class="dashboard-item-text">PLAYING</div>
+        <span class="material-symbols-outlined">{{
+          universe.config().playingIcon
+        }}</span>
+        <div class="dashboard-item-text">
+          {{ universe.config().playing | uppercase }}
+        </div>
         <div class="dashboard-counter">
           {{ gameCounts.PLAYING ? gameCounts.PLAYING : 0 }}
         </div>
@@ -59,7 +65,9 @@
         (click)="navigateToStatus('COMPLETED')"
       >
         <span class="material-symbols-outlined">check_box</span>
-        <div class="dashboard-item-text">ENDED</div>
+        <div class="dashboard-item-text">
+          {{ universe.config().ended | uppercase }}
+        </div>
         <div class="dashboard-counter">
           {{ gameCounts.COMPLETED ? gameCounts.COMPLETED : 0 }}
         </div>

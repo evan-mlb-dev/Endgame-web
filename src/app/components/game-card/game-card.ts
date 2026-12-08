@@ -1,3 +1,4 @@
+import { UniverseService } from '@app/services/universeService';
 import {
   AfterViewInit,
   Component,
@@ -42,6 +43,7 @@ export class GameCard implements AfterViewInit, OnDestroy {
 
   // Services
   public userGameService = inject(UserGameService);
+  public universe = inject(UniverseService);
   public modalService = inject(ModalService);
   private authService = inject(AuthService);
 

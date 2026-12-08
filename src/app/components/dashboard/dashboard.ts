@@ -4,6 +4,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { GameStatusCounts } from '@app/models/game-status.enum';
 import { AuthService } from '@app/services/authService';
+import { UniverseService } from '@app/services/universeService';
 import { UserGameService } from '@app/services/userGameService';
 import { map, Subscription } from 'rxjs';
 
@@ -19,6 +20,7 @@ export class Dashboard implements OnInit, OnDestroy {
   private userGameService = inject(UserGameService);
   private authService = inject(AuthService);
   private router = inject(Router);
+  public universe = inject(UniverseService);
 
   //route
   private route = inject(ActivatedRoute);
@@ -39,7 +41,9 @@ export class Dashboard implements OnInit, OnDestroy {
   navigateToStatus(status: string): void {
     this.triggerAnimation(status);
     setTimeout(() => {
-      this.router.navigate(['/backlog'], { queryParams: { status } });
+      this.router.navigate([this.universe.config().backlogPath], {
+        queryParams: { status },
+      });
     }, 100);
   }
 

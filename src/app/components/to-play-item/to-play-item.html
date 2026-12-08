@@ -38,30 +38,32 @@
     <span class="queue-year">{{ game().releasedYear }}</span>
   </div>
 
-  <div class="queue-goal" role="group" aria-label="Goal">
-    <button
-      type="button"
-      class="queue-goal-option"
-      [class.selected]="goal() === 'STORY'"
-      [attr.aria-pressed]="goal() === 'STORY'"
-      [disabled]="busy()"
-      (click)="selectGoal('STORY')"
-    >
-      <span class="material-symbols-outlined">menu_book</span>
-      <span>Story</span>
-    </button>
-    <button
-      type="button"
-      class="queue-goal-option"
-      [class.selected]="goal() === 'COMPLETIONIST'"
-      [attr.aria-pressed]="goal() === 'COMPLETIONIST'"
-      [disabled]="busy()"
-      (click)="selectGoal('COMPLETIONIST')"
-    >
-      <span class="material-symbols-outlined">emoji_events</span>
-      <span>100%</span>
-    </button>
-  </div>
+  @if (!episodic()) {
+    <div class="queue-goal" role="group" aria-label="Goal">
+      <button
+        type="button"
+        class="queue-goal-option"
+        [class.selected]="goal() === 'STORY'"
+        [attr.aria-pressed]="goal() === 'STORY'"
+        [disabled]="busy()"
+        (click)="selectGoal('STORY')"
+      >
+        <span class="material-symbols-outlined">menu_book</span>
+        <span>Story</span>
+      </button>
+      <button
+        type="button"
+        class="queue-goal-option"
+        [class.selected]="goal() === 'COMPLETIONIST'"
+        [attr.aria-pressed]="goal() === 'COMPLETIONIST'"
+        [disabled]="busy()"
+        (click)="selectGoal('COMPLETIONIST')"
+      >
+        <span class="material-symbols-outlined">emoji_events</span>
+        <span>100%</span>
+      </button>
+    </div>
+  }
 
   <div class="queue-time" [class.is-loading]="seconds() === undefined">
     <span class="material-symbols-outlined">schedule</span>
@@ -73,13 +75,13 @@
       type="button"
       class="queue-action start"
       [disabled]="busy()"
-      title="Start playing"
-      aria-label="Start playing"
+      [title]="startLabel()"
+      [attr.aria-label]="startLabel()"
       (click)="start.emit()"
     >
       <span class="material-symbols-outlined">play_arrow</span>
       @if (featured()) {
-        <span>Start playing</span>
+        <span>{{ startLabel() }}</span>
       }
     </button>
     <button

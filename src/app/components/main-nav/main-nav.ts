@@ -8,6 +8,7 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink, RouterLinkActive } from '@angular/router';
+import { UniverseService } from '@app/services/universeService';
 import { fromEvent } from 'rxjs';
 
 @Component({
@@ -19,6 +20,7 @@ import { fromEvent } from 'rxjs';
 })
 export class MainNav implements AfterViewInit {
   private destroyRef = inject(DestroyRef);
+  public universe = inject(UniverseService);
 
   private hovered = signal<HTMLElement | null>(null);
   private active = signal<HTMLElement | null>(null);

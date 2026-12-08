@@ -12,6 +12,7 @@ import {
 } from '@angular/core';
 import { Facet } from '@app/models/game-filters';
 import { GameService } from '@app/services/gameService';
+import { UniverseService } from '@app/services/universeService';
 import { Subscription } from 'rxjs';
 
 export interface FilterSuggestion {
@@ -30,6 +31,7 @@ export interface FilterSuggestion {
 export class Searchbar implements OnDestroy {
   private gameService = inject(GameService);
   private host = inject(ElementRef<HTMLElement>);
+  public universe = inject(UniverseService);
 
   genres = input<string[]>([]);
   tags = input<string[]>([]);

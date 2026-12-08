@@ -3,7 +3,12 @@
     <header class="queue-summary">
       <span class="queue-summary-count"
         >{{ games!.length }}
-        {{ games!.length > 1 ? "games" : "game" }} queued</span
+        {{
+          games!.length > 1
+            ? universe.config().itemPlural
+            : universe.config().itemSingular
+        }}
+        queued</span
       >
       <span class="queue-summary-total">
         <span class="material-symbols-outlined">schedule</span>
@@ -32,6 +37,8 @@
         [rank]="i + 1"
         [featured]="i === 0"
         [goal]="goalOf(game.id)"
+        [episodic]="universe.config().episodic"
+        [startLabel]="universe.config().startAction"
         [seconds]="secondsFor(game)"
         [busy]="busyIds().has(game.id)"
         (goalChange)="onGoalChange(game.id, $event)"

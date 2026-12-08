@@ -11,6 +11,7 @@ import {
 import { Game } from '@app/models/game';
 import { GameStatus } from '@app/models/game-status.enum';
 import { TimeToBeatStore } from '@app/services/timeToBeatStore';
+import { UniverseService } from '@app/services/universeService';
 import { formatHours } from '@app/utils/format-hours';
 
 @Component({
@@ -22,11 +23,13 @@ import { formatHours } from '@app/utils/format-hours';
 })
 export class PlayingCard implements OnInit {
   private timeToBeatStore = inject(TimeToBeatStore);
+  public universe = inject(UniverseService);
 
   game = input.required<Game>();
   progress = input<number>(0);
   busy = input<boolean>(false);
   paused = input<boolean>(false);
+  episodic = input<boolean>(false);
 
   progressChange = output<number>();
   moveTo = output<GameStatus>();
@@ -44,6 +47,18 @@ export class PlayingCard implements OnInit {
 
   public displayedProgress = computed(
     () => this.draftProgress() ?? this.progress(),
+  );
+
+  public maxProgress = computed(() => {
+    if (!this.episodic()) return 100;
+    const episodes = this.game().episodes;
+    return episodes && episodes > 0
+      ? episodes
+      : Math.max(this.progress() + 12, 12);
+  });
+
+  public progressPercent = computed(() =>
+    Math.min(100, (this.displayedProgress() / this.maxProgress()) * 100),
   );
 
   ngOnInit(): void {

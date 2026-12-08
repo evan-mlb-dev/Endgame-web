@@ -1,3 +1,4 @@
+import { UniverseService } from '@app/services/universeService';
 import { DecimalPipe } from '@angular/common';
 import {
   Component,
@@ -21,6 +22,7 @@ type FilterPanel = 'genres' | 'tags';
   styleUrl: './explore-filters.scss',
 })
 export class ExploreFilters {
+  public universe = inject(UniverseService);
   private host = inject(ElementRef<HTMLElement>);
 
   filters = input<GameFilters | null>(null);

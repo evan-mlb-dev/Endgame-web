@@ -1,5 +1,6 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable, signal } from '@angular/core';
+import { toObservable } from '@angular/core/rxjs-interop';
 import { UserGameResponseDto } from '@app/models/dto/userGameResponseDto';
 import { Game } from '@app/models/game';
 import { GameGoal } from '@app/models/game-goal';
@@ -7,16 +8,18 @@ import { GameStatus, GameStatusCounts } from '@app/models/game-status.enum';
 import { UserGame, UserGamesMap } from '@app/models/userGame';
 import {
   BehaviorSubject,
+  distinctUntilChanged,
   map,
   Observable,
   of,
+  skip,
   Subject,
   switchMap,
   tap,
 } from 'rxjs';
-import { environment } from '../../environments/environment';
 import { GameService } from './gameService';
 import { TimeToBeatStore } from './timeToBeatStore';
+import { UniverseService } from './universeService';
 import { ViewTransitionService } from './viewTransitionService';
 
 @Injectable({
@@ -28,7 +31,11 @@ export class UserGameService {
   private gameService = inject(GameService);
   private timeToBeat = inject(TimeToBeatStore);
   private gamesCache = new Map<number, Game>();
-  private BASE_URL = `${environment.apiUrl}/usergame`;
+  private universe = inject(UniverseService);
+
+  private get BASE_URL(): string {
+    return this.universe.current().userListUrl;
+  }
   public lastUpdatedGame = signal<UserGameResponseDto | null>(null);
 
   private static readonly EMPTY_COUNTS: GameStatusCounts = {
@@ -58,6 +65,19 @@ export class UserGameService {
   public backlogGames$: Observable<Game[]> =
     this.backlogGamesSubject.asObservable();
 
+  constructor() {
+    toObservable(this.universe.universe)
+      .pipe(skip(1), distinctUntilChanged())
+      .subscribe(() => {
+        this.resetUserGames();
+        this.resetGameCounts();
+        if (localStorage.getItem('userSession')) {
+          this.refreshGameCounts();
+          this.refreshUserGames();
+        }
+      });
+  }
+
   public updateGameCount(
     status: keyof GameStatusCounts,
     amount: number = 1,
@@ -72,8 +92,10 @@ export class UserGameService {
   }
 
   refreshGameCounts(): void {
+    const key = this.universe.current().key;
     this.getGameCounts().subscribe({
       next: (counts) => {
+        if (key !== this.universe.current().key) return;
         this.gameCountsSubject.next({
           ...UserGameService.EMPTY_COUNTS,
           ...counts,
@@ -97,6 +119,7 @@ export class UserGameService {
   }
 
   refreshUserGames(): void {
+    const key = this.universe.current().key;
     this.getUserGames()
       .pipe(
         switchMap((uGames) => {
@@ -122,6 +145,7 @@ export class UserGameService {
       )
       .subscribe({
         next: ({ uGames, games }) => {
+          if (key !== this.universe.current().key) return;
           this.timeToBeat.load(games);
           this.viewTransition.run(() => {
             this.backlogGamesSubject.next(games);
@@ -145,6 +169,15 @@ export class UserGameService {
       .flat()
       .filter((game): game is UserGame => game?.gameId != null)
       .map((game) => String(game.gameId));
+  }
+
+  listedGameIds(): Set<number> {
+    return new Set(
+      Object.values(this.userGamesSubject.value)
+        .flat()
+        .map((game) => game?.gameId)
+        .filter((id): id is number => id != null),
+    );
   }
 
   getUserGames(status?: GameStatus | null): Observable<UserGamesMap> {

@@ -4,16 +4,26 @@ import { Game } from '@app/models/game';
 import { ExploreQuery, GameFilters, GamePage } from '@app/models/game-filters';
 import { TimeToBeat } from '@app/models/time-to-beat';
 import { Observable, of } from 'rxjs';
-import { environment } from '../../environments/environment';
+import { UniverseService } from './universeService';
 
 @Injectable({ providedIn: 'root' })
 export class GameService {
   private http = inject(HttpClient);
 
-  private readonly BASE_URL = `${environment.apiUrl}/games`;
-  private readonly API_50_GAMES = `${this.BASE_URL}/50R`;
-  private readonly API_SEARCH_GAME = `${this.BASE_URL}/search`;
-  private readonly API_BY_IDS = `${this.BASE_URL}/by-ids`;
+  private universe = inject(UniverseService);
+
+  private get BASE_URL(): string {
+    return this.universe.current().catalogUrl;
+  }
+  private get API_50_GAMES(): string {
+    return `${this.BASE_URL}/50R`;
+  }
+  private get API_SEARCH_GAME(): string {
+    return `${this.BASE_URL}/search`;
+  }
+  private get API_BY_IDS(): string {
+    return `${this.BASE_URL}/by-ids`;
+  }
 
   getAllGames(): Observable<any[]> {
     return this.http.get<any[]>(this.BASE_URL);

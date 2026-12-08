@@ -42,7 +42,9 @@
     </app-game-card>
   } @empty {
     @if (!loading()) {
-      <p class="game-list-empty">No games match these filters.</p>
+      <p class="game-list-empty">
+        No {{ universe.config().itemPlural }} match these filters.
+      </p>
     }
   }
 </div>

@@ -13,8 +13,10 @@
     display: flex;
 
     .logo-container {
+      display: flex;
       flex: 1 1 0;
-      align-content: center;
+      gap: 14px;
+      align-items: center;
       padding-left: 20px;
     }
 
@@ -43,5 +45,32 @@
         padding-right: 20px;
       }
     }
+  }
+}
+
+.logo-stack {
+  position: relative;
+}
+
+.switch-wide {
+  position: absolute;
+  top: calc(100% + 33px);
+  left: 50%;
+  transform: translateX(calc(-50% - 8px));
+}
+
+@media (width >= 1440px) {
+  .switch-compact {
+    display: none;
+  }
+
+  .second-header {
+    padding-inline: 300px;
+  }
+}
+
+@media (width < 1440px) {
+  .switch-wide {
+    display: none;
   }
 }

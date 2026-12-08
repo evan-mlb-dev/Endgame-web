@@ -6,13 +6,17 @@
     >
       <div class="trophies-stat">
         <span class="trophies-stat-value">{{ games!.length }}</span>
-        <span class="trophies-stat-label">Games finished</span>
+        <span class="trophies-stat-label">{{
+          universe.config().finishedLabel
+        }}</span>
       </div>
       <div class="trophies-stat">
         <span class="trophies-stat-value"
           >~{{ formatHours(totalSeconds()) }}</span
         >
-        <span class="trophies-stat-label">Played</span>
+        <span class="trophies-stat-label">{{
+          universe.config().playedLabel
+        }}</span>
       </div>
       @if (droppedGames.length) {
         <div class="trophies-stat dropped">
@@ -29,7 +33,11 @@
         <span>{{ group.label }}</span>
         <span class="trophies-month-count"
           >{{ group.games.length }}
-          {{ group.games.length > 1 ? "games" : "game" }}</span
+          {{
+            group.games.length > 1
+              ? universe.config().itemPlural
+              : universe.config().itemSingular
+          }}</span
         >
       </h2>
       <div class="trophies-grid">

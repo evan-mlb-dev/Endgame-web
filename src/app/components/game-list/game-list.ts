@@ -15,6 +15,8 @@ import { ExploreSort, GameFilters } from '@app/models/game-filters';
 import { map, Observable, shareReplay } from 'rxjs';
 import { Game } from '../../models/game';
 import { GameService } from '../../services/gameService';
+import { UniverseService } from '../../services/universeService';
+import { UserGameService } from '../../services/userGameService';
 import { ViewTransitionService } from '../../services/viewTransitionService';
 import { ExploreFilters } from '../explore-filters/explore-filters';
 import { CardSize } from '../game-card/cardsize';
@@ -41,6 +43,8 @@ export class GameList implements OnInit, AfterViewInit {
   private gameService = inject(GameService);
   private viewTransition = inject(ViewTransitionService);
   private destroyRef = inject(DestroyRef);
+  private userGameService = inject(UserGameService);
+  public universe = inject(UniverseService);
 
   @ViewChild('sentinel') sentinel?: ElementRef<HTMLElement>;
 
@@ -67,6 +71,7 @@ export class GameList implements OnInit, AfterViewInit {
   );
 
   private requestId = 0;
+  private emptyPages = 0;
   private prefetch: {
     id: number;
     page: number;
@@ -104,6 +109,7 @@ export class GameList implements OnInit, AfterViewInit {
     const id = ++this.requestId;
     const searchTerm = this.search();
     this.prefetch = null;
+    this.emptyPages = 0;
     this.page.set(0);
     this.hasNext.set(false);
     this.loading.set(true);
@@ -143,14 +149,18 @@ export class GameList implements OnInit, AfterViewInit {
   private requestPage(page: number): Observable<PageResult> {
     if (!this.exploreMode()) {
       return this.gameService.get50Games().pipe(
-        map((data) => ({
-          games: data
-            .map((gameData) => new Game(gameData))
-            .sort((a, b) => b.rating - a.rating),
-          page,
-          hasNext: data.length > 0,
-          total: null,
-        })),
+        map((data) => {
+          const listed = this.userGameService.listedGameIds();
+          return {
+            games: data
+              .map((gameData) => new Game(gameData))
+              .filter((game) => !listed.has(game.id))
+              .sort((a, b) => b.rating - a.rating),
+            page,
+            hasNext: data.length > 0,
+            total: null,
+          };
+        }),
       );
     }
     return this.gameService
@@ -189,11 +199,16 @@ export class GameList implements OnInit, AfterViewInit {
         const fresh = result.games.filter((game) => !known.has(game.id));
         this.games.set(append ? [...this.games(), ...fresh] : fresh);
         this.page.set(result.page);
-        this.hasNext.set(result.hasNext && fresh.length > 0);
+        this.emptyPages = fresh.length > 0 ? 0 : this.emptyPages + 1;
+        this.hasNext.set(
+          result.hasNext &&
+            (fresh.length > 0 || (!this.exploreMode() && this.emptyPages < 3)),
+        );
         this.total.set(result.total);
         this.loading.set(false);
         if (this.hasNext()) {
           this.startPrefetch(id, result.page + 1);
+          requestAnimationFrame(() => this.loadMoreIfSentinelVisible());
         }
       },
       error: (err) => {
@@ -203,6 +218,14 @@ export class GameList implements OnInit, AfterViewInit {
         console.error("Error can't load game list", err);
       },
     });
+  }
+
+  private loadMoreIfSentinelVisible() {
+    const sentinel = this.sentinel?.nativeElement;
+    if (!sentinel) return;
+    if (sentinel.getBoundingClientRect().top < window.innerHeight + 600) {
+      this.loadMore();
+    }
   }
 
   private startPrefetch(id: number, page: number) {

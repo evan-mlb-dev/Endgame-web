@@ -1,6 +1,24 @@
-<a routerLink="/" class="logo-link">
+<a [routerLink]="universe.config().explorePath" class="logo-link">
   <div class="endgame-logo">
-    <div class="logo-text">Endgame</div>
+    <div class="logo-text">
+      <span class="logo-slot">
+        <span class="logo-name logo-sizer" aria-hidden="true">
+          {{ sizer.brand }}
+          <span class="logo-suffix">{{ sizer.brandSuffix }}</span>
+        </span>
+        @for (config of [universe.config()]; track config.key) {
+          <span class="logo-name logo-current">
+            {{ config.brand }}
+            <span
+              class="logo-suffix"
+              [class.logo-suffix-jp]="config.brandSuffixJp"
+              [class.logo-suffix-condensed]="config.brandSuffixCondensed"
+              >{{ config.brandSuffix }}</span
+            >
+          </span>
+        }
+      </span>
+    </div>
 
     <div class="loading-bar">
       <div class="progress"></div>

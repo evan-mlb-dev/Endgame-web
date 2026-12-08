@@ -20,6 +20,8 @@ export class ToPlayItem {
   featured = input<boolean>(false);
   goal = input<GameGoal>('STORY');
   seconds = input<number | null | undefined>(undefined);
+  episodic = input<boolean>(false);
+  startLabel = input<string>('Start playing');
   busy = input<boolean>(false);
 
   goalChange = output<GameGoal>();

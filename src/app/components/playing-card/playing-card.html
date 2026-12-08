@@ -36,7 +36,26 @@
       <span class="playing-card-badge">{{ game().releasedYear }}</span>
     </header>
 
-    @if (timeToBeat() === undefined || hasTimeToBeat()) {
+    @if (episodic()) {
+      <div class="playing-card-times">
+        <div class="playing-card-time" title="Number of episodes">
+          <span class="material-symbols-outlined">play_circle</span>
+          <span class="playing-card-time-label">Episodes</span>
+          <span class="playing-card-time-value">{{
+            game().episodes ?? "?"
+          }}</span>
+        </div>
+        @if (hasTimeToBeat()) {
+          <div class="playing-card-time" title="Total runtime">
+            <span class="material-symbols-outlined">schedule</span>
+            <span class="playing-card-time-label">Runtime</span>
+            <span class="playing-card-time-value">{{
+              formatHours(timeToBeat()?.main ?? null)
+            }}</span>
+          </div>
+        }
+      </div>
+    } @else if (timeToBeat() === undefined || hasTimeToBeat()) {
       <div
         class="playing-card-times"
         [class.is-loading]="timeToBeat() === undefined"
@@ -68,20 +87,26 @@
 
     <div class="playing-card-progress">
       <div class="playing-card-progress-header">
-        <span class="playing-card-progress-label">Progress</span>
-        <span class="playing-card-progress-value"
-          >{{ displayedProgress() }}%</span
-        >
+        <span class="playing-card-progress-label">{{
+          episodic() ? "Episodes watched" : "Progress"
+        }}</span>
+        <span class="playing-card-progress-value">
+          @if (episodic()) {
+            {{ displayedProgress() }} / {{ game().episodes ?? "?" }}
+          } @else {
+            {{ displayedProgress() }}%
+          }
+        </span>
       </div>
       <input
         class="playing-card-slider"
         type="range"
         min="0"
-        max="100"
-        step="5"
+        [max]="maxProgress()"
+        [step]="episodic() ? 1 : 5"
         aria-label="Progress"
         [value]="displayedProgress()"
-        [style.--progress]="displayedProgress() + '%'"
+        [style.--progress]="progressPercent() + '%'"
         [disabled]="busy()"
         (input)="onProgressInput($event)"
         (change)="onProgressCommit($event)"
@@ -107,7 +132,7 @@
           (click)="moveTo.emit(GameStatus.TO_PLAY)"
         >
           <span class="material-symbols-outlined">calendar_add_on</span>
-          <span>To play</span>
+          <span>{{ universe.config().toPlay }}</span>
         </button>
       }
       <button
@@ -134,8 +159,8 @@
       <button
         type="button"
         class="playing-card-action icon drop"
-        aria-label="Drop this game"
-        title="Drop this game"
+        aria-label="Drop"
+        title="Drop"
         [disabled]="busy()"
         (click)="moveTo.emit(GameStatus.DROPPED)"
       >

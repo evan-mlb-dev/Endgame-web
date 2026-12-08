@@ -9,6 +9,7 @@ import {
 import { Game } from '@app/models/game';
 import { GameStatus } from '@app/models/game-status.enum';
 import { UserGamesMap } from '@app/models/userGame';
+import { UniverseService } from '@app/services/universeService';
 import { UserGameService } from '@app/services/userGameService';
 import { Observable } from 'rxjs';
 import { CardSize } from '../game-card/cardsize';
@@ -16,6 +17,7 @@ import { CardSize } from '../game-card/cardsize';
 @Directive()
 export abstract class BaseBacklogList {
   protected userGameService = inject(UserGameService);
+  public universe = inject(UniverseService);
 
   @Input() uGames: UserGamesMap | null = null;
   @Input() games: Game[] | undefined;

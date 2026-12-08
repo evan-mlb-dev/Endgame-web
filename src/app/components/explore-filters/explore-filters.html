@@ -54,7 +54,9 @@
 
       <div class="filters-summary">
         @if (total() !== null) {
-          <span class="filters-total">{{ total() | number }} games</span>
+          <span class="filters-total"
+            >{{ total() | number }} {{ universe.config().itemPlural }}</span
+          >
         }
         @if (hasActiveFilters()) {
           <button type="button" class="filters-clear" (click)="onClear()">

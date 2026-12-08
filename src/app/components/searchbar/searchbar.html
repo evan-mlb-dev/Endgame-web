@@ -5,9 +5,9 @@
       id="query"
       class="input"
       type="search"
-      placeholder="Search games..."
+      [placeholder]="universe.config().searchPlaceholder"
       name="searchbar"
-      aria-label="Search games"
+      [attr.aria-label]="universe.config().searchPlaceholder"
       (input)="onInputChange($event)"
       (keydown.enter)="onSearchEnter($event)"
     />

@@ -49,6 +49,160 @@
   }
 }
 
+.logo-slot {
+  display: inline-grid;
+  justify-items: stretch;
+}
+
+.logo-name {
+  display: inline-flex;
+  grid-area: 1 / 1;
+  align-items: baseline;
+}
+
+.logo-sizer {
+  visibility: hidden;
+}
+
+.logo-current .logo-suffix {
+  animation:
+    neon-on 1.8s linear both,
+    neon-buzz 13s 1.8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-current .logo-suffix {
+    animation: none;
+  }
+}
+
+.logo-suffix {
+  color: var(--color-accent);
+  text-shadow:
+    0 0 10px color-mix(in srgb, var(--color-accent) 55%, transparent),
+    0 0 22px color-mix(in srgb, var(--color-accent) 30%, transparent);
+}
+
+.logo-suffix-condensed {
+  font-size: 0.9em;
+  letter-spacing: -0.09em;
+}
+
+.logo-suffix-jp {
+  flex: 1;
+  align-self: center;
+
+  padding-left: 6px;
+
+  font-family: "Noto Sans JP", "Yu Gothic", "Hiragino Sans", Meiryo, sans-serif;
+  font-weight: 900;
+  text-align: center;
+}
+
+@keyframes neon-buzz {
+  0%,
+  88%,
+  89.2%,
+  90.6%,
+  100% {
+    opacity: 1;
+  }
+
+  88.6% {
+    opacity: 0.25;
+  }
+
+  89.9% {
+    opacity: 0.55;
+  }
+
+  91% {
+    opacity: 0.35;
+  }
+
+  91.4% {
+    opacity: 1;
+  }
+}
+
+@keyframes neon-on {
+  0%, 8% {
+    color: color-mix(in srgb, var(--color-accent) 25%, var(--bg-surface));
+    text-shadow: none;
+  }
+
+  10% {
+    color: color-mix(in srgb, var(--color-accent) 55%, var(--bg-surface));
+    text-shadow: 0 0 4px color-mix(in srgb, var(--color-accent) 25%, transparent);
+  }
+
+  12%, 20% {
+    color: color-mix(in srgb, var(--color-accent) 25%, var(--bg-surface));
+    text-shadow: none;
+  }
+
+  23% {
+    color: var(--color-accent);
+    text-shadow:
+      0 0 10px color-mix(in srgb, var(--color-accent) 55%, transparent),
+      0 0 22px color-mix(in srgb, var(--color-accent) 30%, transparent);
+  }
+
+  25%, 30% {
+    color: color-mix(in srgb, var(--color-accent) 25%, var(--bg-surface));
+    text-shadow: none;
+  }
+
+  33% {
+    color: color-mix(in srgb, var(--color-accent) 55%, var(--bg-surface));
+    text-shadow: 0 0 4px color-mix(in srgb, var(--color-accent) 25%, transparent);
+  }
+
+  35% {
+    color: color-mix(in srgb, var(--color-accent) 25%, var(--bg-surface));
+    text-shadow: none;
+  }
+
+  42% {
+    color: var(--color-accent);
+    text-shadow:
+      0 0 10px color-mix(in srgb, var(--color-accent) 55%, transparent),
+      0 0 22px color-mix(in srgb, var(--color-accent) 30%, transparent);
+  }
+
+  44% {
+    color: color-mix(in srgb, var(--color-accent) 55%, var(--bg-surface));
+    text-shadow: 0 0 4px color-mix(in srgb, var(--color-accent) 25%, transparent);
+  }
+
+  47%, 55% {
+    color: var(--color-accent);
+    text-shadow:
+      0 0 10px color-mix(in srgb, var(--color-accent) 55%, transparent),
+      0 0 22px color-mix(in srgb, var(--color-accent) 30%, transparent);
+  }
+
+  57% {
+    color: color-mix(in srgb, var(--color-accent) 25%, var(--bg-surface));
+    text-shadow: none;
+  }
+
+  62% {
+    color: color-mix(in srgb, var(--color-accent) 80%, #fff);
+    text-shadow:
+      0 0 6px color-mix(in srgb, var(--color-accent) 90%, #fff),
+      0 0 16px var(--color-accent),
+      0 0 36px color-mix(in srgb, var(--color-accent) 60%, transparent);
+  }
+
+  100% {
+    color: var(--color-accent);
+    text-shadow:
+      0 0 10px color-mix(in srgb, var(--color-accent) 55%, transparent),
+      0 0 22px color-mix(in srgb, var(--color-accent) 30%, transparent);
+  }
+}
+
 .glow-dot {
   display: inline-block;
 

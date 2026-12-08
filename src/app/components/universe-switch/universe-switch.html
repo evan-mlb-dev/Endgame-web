@@ -1,0 +1,23 @@
+<div class="universe-switch" role="tablist" aria-label="Universe">
+  @for (item of universes; track item.config.key) {
+    <button
+      type="button"
+      role="tab"
+      class="universe-option"
+      [class.active]="universeService.universe() === item.config.key"
+      [class.disabled]="!item.enabled"
+      [attr.aria-selected]="universeService.universe() === item.config.key"
+      [attr.aria-disabled]="!item.enabled"
+      [title]="
+        item.enabled ? item.config.label : item.config.label + ' — coming soon'
+      "
+      (click)="select(item.config, item.enabled)"
+    >
+      <span class="material-symbols-outlined">{{ item.config.icon }}</span>
+      <span class="universe-label">{{ item.config.label }}</span>
+      @if (!item.enabled) {
+        <span class="universe-soon">Soon</span>
+      }
+    </button>
+  }
+</div>

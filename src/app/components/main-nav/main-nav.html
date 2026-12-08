@@ -3,7 +3,7 @@
     <li>
       <a
         #explore
-        routerLink="/"
+        [routerLink]="universe.config().explorePath"
         routerLinkActive="active"
         [routerLinkActiveOptions]="{ exact: true }"
         (isActiveChange)="onActiveChange(explore, $event)"
@@ -14,7 +14,7 @@
     <li>
       <a
         #backlog
-        routerLink="/backlog"
+        [routerLink]="universe.config().backlogPath"
         [queryParams]="{ status: 'PLAYING' }"
         routerLinkActive="active"
         [routerLinkActiveOptions]="{
