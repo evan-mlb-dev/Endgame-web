@@ -40,7 +40,6 @@ export class ExploreFilters {
     { value: 'rating', label: 'Top rated' },
     { value: 'newest', label: 'Newest' },
     { value: 'oldest', label: 'Oldest' },
-    { value: 'name', label: 'A–Z' },
   ];
 
   panelOptions = computed(() => {
