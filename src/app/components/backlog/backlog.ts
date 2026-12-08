@@ -12,10 +12,9 @@ import { GameStatus } from '@app/models/game-status.enum';
 import { Session } from '@app/models/session';
 import { UserGame } from '@app/models/userGame';
 import { AuthService } from '@app/services/authService';
-import { GameService } from '@app/services/gameService';
 import { ModalService } from '@app/services/modalService';
 import { UserGameService } from '@app/services/userGameService';
-import { map, Subscription } from 'rxjs';
+import { combineLatest, Subscription } from 'rxjs';
 import { Ended } from '../ended/ended';
 import { CardSize } from '../game-card/cardsize';
 import { Playing } from '../playing/playing';
@@ -31,7 +30,6 @@ import { ToPlay } from '../to-play/to-play';
 export class Backlog implements OnInit, OnDestroy {
   // Services
   private userGameService = inject(UserGameService);
-  private gameService = inject(GameService);
   private authService = inject(AuthService);
   private modalService = inject(ModalService);
   // Session
@@ -88,32 +86,13 @@ export class Backlog implements OnInit, OnDestroy {
     if (this.authService.isSessionValid()) {
       this.userGameService.refreshUserGames();
 
-      this.subUserGames = this.userGameService.userGames$.subscribe(
-        (userGames) => {
-          this.userGames.set(userGames);
-
-          if (userGames) {
-            const gameIds = this.userGameService.getUserGamesIds(userGames);
-
-            if (gameIds.length > 0) {
-              this.gameService
-                .getGamesByIds(gameIds)
-                .pipe(
-                  map((rawGames) =>
-                    rawGames.map((gameData) =>
-                      Object.assign(new Game(), gameData),
-                    ),
-                  ),
-                )
-                .subscribe((gamesData) => {
-                  this.games.set(gamesData);
-                });
-            } else {
-              this.games.set([]);
-            }
-          }
-        },
-      );
+      this.subUserGames = combineLatest([
+        this.userGameService.userGames$,
+        this.userGameService.backlogGames$,
+      ]).subscribe(([userGames, games]) => {
+        this.userGames.set(userGames);
+        this.games.set(games);
+      });
     } else {
       this.modalService.openSignInModal();
     }

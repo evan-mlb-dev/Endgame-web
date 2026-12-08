@@ -55,6 +55,7 @@ export class AuthService {
     this.userSessionBehavior.next(null);
     // reset user vars
     this.userGameService.resetGameCounts();
+    this.userGameService.resetUserGames();
   }
 
   private handleSessionSuccess(sessionJson: any): void {

@@ -50,6 +50,7 @@ export class Dashboard implements OnInit, OnDestroy {
 
     if (this.authService.isSessionValid()) {
       this.userGameService.refreshGameCounts();
+      this.userGameService.refreshUserGames();
     }
 
     this.subAnimation = this.userGameService.animatedStatus$.subscribe(

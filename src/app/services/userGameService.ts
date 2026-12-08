@@ -1,11 +1,22 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable, signal } from '@angular/core';
 import { UserGameResponseDto } from '@app/models/dto/userGameResponseDto';
+import { Game } from '@app/models/game';
 import { GameGoal } from '@app/models/game-goal';
 import { GameStatus, GameStatusCounts } from '@app/models/game-status.enum';
 import { UserGame, UserGamesMap } from '@app/models/userGame';
-import { BehaviorSubject, Observable, Subject, tap } from 'rxjs';
+import {
+  BehaviorSubject,
+  map,
+  Observable,
+  of,
+  Subject,
+  switchMap,
+  tap,
+} from 'rxjs';
 import { environment } from '../../environments/environment';
+import { GameService } from './gameService';
+import { TimeToBeatStore } from './timeToBeatStore';
 import { ViewTransitionService } from './viewTransitionService';
 
 @Injectable({
@@ -14,6 +25,9 @@ import { ViewTransitionService } from './viewTransitionService';
 export class UserGameService {
   private http = inject(HttpClient);
   private viewTransition = inject(ViewTransitionService);
+  private gameService = inject(GameService);
+  private timeToBeat = inject(TimeToBeatStore);
+  private gamesCache = new Map<number, Game>();
   private BASE_URL = `${environment.apiUrl}/usergame`;
   public lastUpdatedGame = signal<UserGameResponseDto | null>(null);
 
@@ -33,6 +47,7 @@ export class UserGameService {
   private userGamesSubject = new BehaviorSubject<
     Partial<Record<GameStatus, UserGame[]>>
   >({});
+  private backlogGamesSubject = new BehaviorSubject<Game[]>([]);
   // Observable
   public gameCounts$: Observable<GameStatusCounts> =
     this.gameCountsSubject.asObservable();
@@ -40,6 +55,8 @@ export class UserGameService {
     this.animatedStatusSubject.asObservable();
   public userGames$: Observable<Partial<Record<GameStatus, UserGame[]>>> =
     this.userGamesSubject.asObservable();
+  public backlogGames$: Observable<Game[]> =
+    this.backlogGamesSubject.asObservable();
 
   public updateGameCount(
     status: keyof GameStatusCounts,
@@ -72,15 +89,49 @@ export class UserGameService {
     this.gameCountsSubject.next({ ...UserGameService.EMPTY_COUNTS });
   }
 
+  resetUserGames(): void {
+    this.gamesCache.clear();
+    this.timeToBeat.reset();
+    this.userGamesSubject.next({});
+    this.backlogGamesSubject.next([]);
+  }
+
   refreshUserGames(): void {
-    this.getUserGames().subscribe({
-      next: (uGames) => {
-        this.viewTransition.run(() => this.userGamesSubject.next(uGames));
-      },
-      error: (err) => {
-        console.error('Error, cant get game counts', err);
-      },
-    });
+    this.getUserGames()
+      .pipe(
+        switchMap((uGames) => {
+          const ids = this.getUserGamesIds(uGames).map(Number);
+          const missing = ids.filter((id) => !this.gamesCache.has(id));
+          const fetch$ =
+            missing.length > 0
+              ? this.gameService.getGamesByIds(missing.map(String))
+              : of([]);
+          return fetch$.pipe(
+            map((rawGames) => {
+              for (const gameData of rawGames) {
+                const game = Object.assign(new Game(), gameData);
+                this.gamesCache.set(game.id, game);
+              }
+              const games = ids
+                .map((id) => this.gamesCache.get(id))
+                .filter((game): game is Game => game !== undefined);
+              return { uGames, games };
+            }),
+          );
+        }),
+      )
+      .subscribe({
+        next: ({ uGames, games }) => {
+          this.timeToBeat.load(games);
+          this.viewTransition.run(() => {
+            this.backlogGamesSubject.next(games);
+            this.userGamesSubject.next(uGames);
+          });
+        },
+        error: (err) => {
+          console.error('Error, cant get game counts', err);
+        },
+      });
   }
 
   // Dans UserGameService

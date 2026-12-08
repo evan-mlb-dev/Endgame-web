@@ -21,6 +21,16 @@ export class TimeToBeatStore {
     }
   }
 
+  get(gameId: number): TimeToBeat | null | undefined {
+    const times = this.times();
+    return times.has(gameId) ? times.get(gameId) : undefined;
+  }
+
+  reset(): void {
+    this.requested.clear();
+    this.times.set(new Map());
+  }
+
   secondsFor(game: Game, goal: GameGoal): number | null | undefined {
     const times = this.times();
     if (!times.has(game.id)) return undefined;

@@ -2,18 +2,15 @@ import { CdkDragHandle } from '@angular/cdk/drag-drop';
 import {
   Component,
   computed,
-  DestroyRef,
   inject,
   input,
   OnInit,
   output,
   signal,
 } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Game } from '@app/models/game';
 import { GameStatus } from '@app/models/game-status.enum';
-import { TimeToBeat } from '@app/models/time-to-beat';
-import { GameService } from '@app/services/gameService';
+import { TimeToBeatStore } from '@app/services/timeToBeatStore';
 import { formatHours } from '@app/utils/format-hours';
 
 @Component({
@@ -24,8 +21,7 @@ import { formatHours } from '@app/utils/format-hours';
   styleUrl: './playing-card.scss',
 })
 export class PlayingCard implements OnInit {
-  private gameService = inject(GameService);
-  private destroyRef = inject(DestroyRef);
+  private timeToBeatStore = inject(TimeToBeatStore);
 
   game = input.required<Game>();
   progress = input<number>(0);
@@ -40,7 +36,7 @@ export class PlayingCard implements OnInit {
   public imageLoaded = signal(false);
   private draftProgress = signal<number | null>(null);
 
-  public timeToBeat = signal<TimeToBeat | null | undefined>(undefined);
+  public timeToBeat = computed(() => this.timeToBeatStore.get(this.game().id));
   public hasTimeToBeat = computed(() => {
     const ttb = this.timeToBeat();
     return !!ttb && (ttb.main !== null || ttb.completionist !== null);
@@ -51,13 +47,7 @@ export class PlayingCard implements OnInit {
   );
 
   ngOnInit(): void {
-    this.gameService
-      .getTimeToBeat(this.game().id)
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe({
-        next: (ttb) => this.timeToBeat.set(ttb),
-        error: () => this.timeToBeat.set(null),
-      });
+    this.timeToBeatStore.load([this.game()]);
   }
 
   formatHours = formatHours;

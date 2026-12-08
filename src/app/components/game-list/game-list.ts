@@ -12,6 +12,7 @@ import {
   ViewChild,
 } from '@angular/core';
 import { ExploreSort, GameFilters } from '@app/models/game-filters';
+import { map, Observable, shareReplay } from 'rxjs';
 import { Game } from '../../models/game';
 import { GameService } from '../../services/gameService';
 import { ViewTransitionService } from '../../services/viewTransitionService';
@@ -21,6 +22,13 @@ import { GameCard } from '../game-card/game-card';
 import { Searchbar } from '../searchbar/searchbar';
 
 const PAGE_SIZE = 25;
+
+interface PageResult {
+  games: Game[];
+  page: number;
+  hasNext: boolean;
+  total: number | null;
+}
 
 @Component({
   selector: 'app-game-list',
@@ -58,6 +66,11 @@ export class GameList implements OnInit, AfterViewInit {
   );
 
   private requestId = 0;
+  private prefetch: {
+    id: number;
+    page: number;
+    result$: Observable<PageResult>;
+  } | null = null;
 
   @HostListener('window:scroll', [])
   onWindowScroll(): void {
@@ -89,73 +102,56 @@ export class GameList implements OnInit, AfterViewInit {
   loadGames() {
     const id = ++this.requestId;
     const searchTerm = this.search();
+    this.prefetch = null;
     this.page.set(0);
     this.hasNext.set(false);
     this.loading.set(true);
 
-    if (this.exploreMode()) {
-      this.fetchPage(0, id, false);
-      return;
-    }
+    const request: Observable<PageResult> =
+      this.exploreMode() || searchTerm.length === 0
+        ? this.requestPage(0)
+        : this.gameService.searchGames(searchTerm).pipe(
+            map((data) => ({
+              games: data.map((gameData) => new Game(gameData)),
+              page: 0,
+              hasNext: false,
+              total: null,
+            })),
+          );
 
-    this.total.set(null);
-    const request =
-      searchTerm.length === 0
-        ? this.gameService.get50Games()
-        : this.gameService.searchGames(searchTerm);
-
-    request.subscribe({
-      next: (data) => {
-        if (id !== this.requestId) return;
-        const mapped = data.map((gameData) => new Game(gameData));
-        if (searchTerm.length === 0) {
-          mapped.sort((a, b) => b.rating - a.rating);
-        }
-        this.games.set(mapped);
-        this.hasNext.set(searchTerm.length === 0 && mapped.length > 0);
-        this.loading.set(false);
-      },
-      error: (err) => {
-        if (id !== this.requestId) return;
-        this.loading.set(false);
-        console.error("Error can't load game list", err);
-      },
-    });
+    this.applyPage(request, id, false);
   }
 
   loadMore() {
     if (!this.hasNext() || this.loading()) return;
     this.loading.set(true);
-    if (this.exploreMode()) {
-      this.fetchPage(this.page() + 1, this.requestId, true);
-    } else {
-      this.fetchRandom(this.requestId);
+    const nextPage = this.page() + 1;
+    const prefetched =
+      this.prefetch?.id === this.requestId && this.prefetch.page === nextPage
+        ? this.prefetch.result$
+        : null;
+    this.prefetch = null;
+    this.applyPage(
+      prefetched ?? this.requestPage(nextPage),
+      this.requestId,
+      true,
+    );
+  }
+
+  private requestPage(page: number): Observable<PageResult> {
+    if (!this.exploreMode()) {
+      return this.gameService.get50Games().pipe(
+        map((data) => ({
+          games: data
+            .map((gameData) => new Game(gameData))
+            .sort((a, b) => b.rating - a.rating),
+          page,
+          hasNext: data.length > 0,
+          total: null,
+        })),
+      );
     }
-  }
-
-  private fetchRandom(id: number) {
-    this.gameService.get50Games().subscribe({
-      next: (data) => {
-        if (id !== this.requestId) return;
-        const known = new Set(this.games().map((game) => game.id));
-        const fresh = data
-          .map((gameData) => new Game(gameData))
-          .filter((game) => !known.has(game.id))
-          .sort((a, b) => b.rating - a.rating);
-        this.games.set([...this.games(), ...fresh]);
-        this.hasNext.set(fresh.length > 0);
-        this.loading.set(false);
-      },
-      error: (err) => {
-        if (id !== this.requestId) return;
-        this.loading.set(false);
-        console.error("Error can't load game list", err);
-      },
-    });
-  }
-
-  private fetchPage(page: number, id: number, append: boolean) {
-    this.gameService
+    return this.gameService
       .explore({
         name: this.search(),
         genres: this.genres(),
@@ -164,24 +160,58 @@ export class GameList implements OnInit, AfterViewInit {
         page,
         size: PAGE_SIZE,
       })
-      .subscribe({
-        next: (result) => {
-          if (id !== this.requestId) return;
-          const mapped = result.content.map(
+      .pipe(
+        map((result) => ({
+          games: result.content.map(
             (gameData) => new Game(gameData as Partial<Game>),
-          );
-          this.games.set(append ? [...this.games(), ...mapped] : mapped);
-          this.page.set(result.page);
-          this.hasNext.set(result.hasNext);
-          this.total.set(result.total);
-          this.loading.set(false);
-        },
-        error: (err) => {
-          if (id !== this.requestId) return;
-          this.loading.set(false);
-          console.error("Error can't load game list", err);
-        },
-      });
+          ),
+          page: result.page,
+          hasNext: result.hasNext,
+          total: result.total,
+        })),
+      );
+  }
+
+  private applyPage(
+    request: Observable<PageResult>,
+    id: number,
+    append: boolean,
+  ) {
+    request.subscribe({
+      next: (result) => {
+        if (id !== this.requestId) return;
+        const known = new Set(
+          append ? this.games().map((game) => game.id) : [],
+        );
+        const fresh = result.games.filter((game) => !known.has(game.id));
+        this.games.set(append ? [...this.games(), ...fresh] : fresh);
+        this.page.set(result.page);
+        this.hasNext.set(result.hasNext && fresh.length > 0);
+        this.total.set(result.total);
+        this.loading.set(false);
+        if (this.hasNext()) {
+          this.startPrefetch(id, result.page + 1);
+        }
+      },
+      error: (err) => {
+        if (id !== this.requestId) return;
+        this.loading.set(false);
+        console.error("Error can't load game list", err);
+      },
+    });
+  }
+
+  private startPrefetch(id: number, page: number) {
+    const result$ = this.requestPage(page).pipe(shareReplay(1));
+    result$.subscribe({ error: () => (this.prefetch = null) });
+    this.prefetch = { id, page, result$ };
+    result$.subscribe((result) => {
+      for (const game of result.games.slice(0, 10)) {
+        if (game.backgroundImage) {
+          new Image().src = game.backgroundImage;
+        }
+      }
+    });
   }
 
   onSearch(term: string) {

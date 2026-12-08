@@ -29,16 +29,6 @@
         Backlog
       </a>
     </li>
-    <li>
-      <a
-        #planner
-        routerLink="/planner"
-        routerLinkActive="active"
-        (isActiveChange)="onActiveChange(planner, $event)"
-        (mouseenter)="onHover(planner)"
-        >PLANNER</a
-      >
-    </li>
     @if (indicator(); as ind) {
       <li
         class="nav-indicator"
