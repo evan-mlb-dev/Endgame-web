@@ -382,3 +382,48 @@
     opacity: 0;
   }
 }
+
+.game-card-rating {
+  pointer-events: none;
+
+  position: absolute;
+  z-index: 10;
+  top: 10px;
+  right: 10px;
+
+  display: flex;
+  gap: 3px;
+  align-items: center;
+
+  padding: 3px 8px 3px 6px;
+  border: 1px solid rgb(255 255 255 / 18%);
+  border-radius: 999px;
+
+  font-family: Rajdhani, sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #d0d4dc;
+
+  background: rgb(10 12 18 / 72%);
+  backdrop-filter: blur(4px);
+
+  transition: opacity 0.2s ease;
+
+  .material-symbols-outlined {
+    font-size: 15px;
+    font-variation-settings: "FILL" 1;
+  }
+
+  &.mid .material-symbols-outlined {
+    color: #f5c542;
+  }
+
+  &.high .material-symbols-outlined {
+    color: #3ddc97;
+  }
+}
+
+.game-card:hover .game-card-rating {
+  opacity: 0;
+}

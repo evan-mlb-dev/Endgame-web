@@ -20,6 +20,18 @@
     <div class="game-card-bg"></div>
     <div class="game-card-blob"></div>
 
+    @if (game.rating > 0) {
+      <span
+        class="game-card-rating"
+        [class.high]="game.rating >= 4"
+        [class.mid]="game.rating >= 3 && game.rating < 4"
+        [title]="'Rating ' + game.rating.toFixed(2) + ' / 5'"
+      >
+        <span class="material-symbols-outlined">star</span>
+        {{ game.rating.toFixed(1) }}
+      </span>
+    }
+
     <div class="game-card-text-top-bg"></div>
     <div class="game-card-text-bg">
       <div class="game-card-text">
