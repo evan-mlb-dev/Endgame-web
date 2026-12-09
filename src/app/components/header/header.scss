@@ -11,6 +11,7 @@
   background-color: var(--bg-surface);
 
   .main-header {
+    position: relative;
     display: flex;
 
     .logo-container {
@@ -43,6 +44,31 @@
 
 .logo-stack {
   position: relative;
+}
+
+.switch-compact {
+  position: absolute;
+  top: calc(50% + 5px);
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+@media (width < 720px) {
+  .header .main-header {
+    flex-wrap: wrap;
+  }
+
+  .switch-compact {
+    position: static;
+    transform: none;
+
+    display: flex;
+    justify-content: center;
+    order: 3;
+
+    width: 100%;
+    margin-top: 10px;
+  }
 }
 
 .switch-wide {

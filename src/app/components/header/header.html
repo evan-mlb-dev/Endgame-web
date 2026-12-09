@@ -1,16 +1,21 @@
-<header class="header">
+<header #header class="header">
   <div class="main-header">
     <div class="logo-container">
       <div class="logo-stack">
-        <app-logo></app-logo>
+        <app-logo #logo></app-logo>
         <app-universe-switch class="switch-wide"></app-universe-switch>
       </div>
-      <app-universe-switch class="switch-compact"></app-universe-switch>
     </div>
+
+    <app-universe-switch
+      #compact
+      class="switch-compact"
+      [class.icons-only]="iconsOnly()"
+    ></app-universe-switch>
 
     <div class="nav-modules-container">
       <div class="nav-modules">
-        <app-theme-switch></app-theme-switch>
+        <app-theme-switch #theme></app-theme-switch>
         <app-login-action></app-login-action>
       </div>
     </div>
