@@ -38,6 +38,13 @@
 
     @if (episodic()) {
       <div class="playing-card-times">
+        @if ((game().seasons ?? 0) > 1) {
+          <div class="playing-card-time" title="Seasons grouped together">
+            <span class="material-symbols-outlined">layers</span>
+            <span class="playing-card-time-label">Seasons</span>
+            <span class="playing-card-time-value">{{ game().seasons }}</span>
+          </div>
+        }
         <div class="playing-card-time" title="Number of episodes">
           <span class="material-symbols-outlined">play_circle</span>
           <span class="playing-card-time-label">Episodes</span>
