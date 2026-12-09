@@ -8,7 +8,7 @@ export interface GameFilters {
   tags: Facet[];
 }
 
-export type ExploreSort = 'rating' | 'newest';
+export type ExploreSort = 'random' | 'popular' | 'newest';
 
 export interface ExploreQuery {
   name: string;
@@ -17,6 +17,7 @@ export interface ExploreQuery {
   sort: ExploreSort;
   page: number;
   size: number;
+  seed: number;
 }
 
 export interface GamePage {

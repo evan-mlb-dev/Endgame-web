@@ -53,7 +53,8 @@ export class GameList implements OnInit, AfterViewInit {
   search = signal<string>('');
   genres = signal<string[]>([]);
   tags = signal<string[]>([]);
-  sort = signal<ExploreSort>('rating');
+  sort = signal<ExploreSort>('random');
+  private seed = 0;
   filters = signal<GameFilters | null>(null);
   page = signal(0);
   hasNext = signal(false);
@@ -88,7 +89,7 @@ export class GameList implements OnInit, AfterViewInit {
     () =>
       this.genres().length > 0 ||
       this.tags().length > 0 ||
-      this.sort() !== 'rating',
+      this.sort() !== 'random',
   );
 
   private requestId = 0;
@@ -128,6 +129,7 @@ export class GameList implements OnInit, AfterViewInit {
 
   loadGames() {
     const id = ++this.requestId;
+    this.seed = Math.floor(Math.random() * 1_000_000_000);
     const searchTerm = this.search();
     this.prefetch = null;
     this.emptyPages = 0;
@@ -186,6 +188,7 @@ export class GameList implements OnInit, AfterViewInit {
         genres: this.genres(),
         tags: this.tags(),
         sort: this.sort(),
+        seed: this.seed,
         page,
         size: PAGE_SIZE,
       })
@@ -264,13 +267,22 @@ export class GameList implements OnInit, AfterViewInit {
   }
 
   onGenresChange(genres: string[]) {
+    this.defaultToPopular(genres.length > 0);
     this.genres.set(genres);
     this.loadGames();
   }
 
   onTagsChange(tags: string[]) {
+    this.defaultToPopular(tags.length > 0);
     this.tags.set(tags);
     this.loadGames();
+  }
+
+  private defaultToPopular(filtering: boolean) {
+    const hadFilters = this.genres().length > 0 || this.tags().length > 0;
+    if (filtering && !hadFilters && this.sort() === 'random') {
+      this.sort.set('popular');
+    }
   }
 
   addGenre(genre: string) {
@@ -293,7 +305,7 @@ export class GameList implements OnInit, AfterViewInit {
   clearFilters() {
     this.genres.set([]);
     this.tags.set([]);
-    this.sort.set('rating');
+    this.sort.set('random');
     this.loadGames();
   }
 

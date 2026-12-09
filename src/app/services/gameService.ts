@@ -52,6 +52,7 @@ export class GameService {
   explore(query: ExploreQuery): Observable<GamePage> {
     let params = new HttpParams()
       .set('sort', query.sort)
+      .set('seed', query.seed)
       .set('page', query.page)
       .set('size', query.size);
     if (query.name) {

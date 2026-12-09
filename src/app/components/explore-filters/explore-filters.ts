@@ -28,7 +28,7 @@ export class ExploreFilters {
   filters = input<GameFilters | null>(null);
   genres = input<string[]>([]);
   tags = input<string[]>([]);
-  sort = input<ExploreSort>('rating');
+  sort = input<ExploreSort>('random');
   total = input<number | null>(null);
 
   genresChange = output<string[]>();
@@ -39,7 +39,8 @@ export class ExploreFilters {
   openPanel = signal<FilterPanel | null>(null);
 
   readonly sorts: { value: ExploreSort; label: string }[] = [
-    { value: 'rating', label: 'Top rated' },
+    { value: 'random', label: 'Random' },
+    { value: 'popular', label: 'Popular' },
     { value: 'newest', label: 'Newest' },
   ];
 
@@ -54,7 +55,7 @@ export class ExploreFilters {
     () =>
       this.genres().length > 0 ||
       this.tags().length > 0 ||
-      this.sort() !== 'rating',
+      this.sort() !== 'random',
   );
 
   @HostListener('document:click', ['$event'])
