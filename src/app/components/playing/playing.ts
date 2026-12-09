@@ -1,3 +1,4 @@
+import { EmptyState } from '../empty-state/empty-state';
 import {
   CdkDrag,
   CdkDragDrop,
@@ -11,7 +12,7 @@ import { PlayingCard } from '../playing-card/playing-card';
 
 @Component({
   selector: 'app-playing',
-  imports: [PlayingCard, CdkDropList, CdkDrag, CdkDragPlaceholder],
+  imports: [EmptyState, PlayingCard, CdkDropList, CdkDrag, CdkDragPlaceholder],
   templateUrl: './playing.html',
   styleUrl: './playing.scss',
 })

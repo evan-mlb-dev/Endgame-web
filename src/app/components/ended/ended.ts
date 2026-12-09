@@ -1,3 +1,4 @@
+import { EmptyState } from '../empty-state/empty-state';
 import { Component, inject, Input, OnChanges, signal } from '@angular/core';
 import { Game } from '@app/models/game';
 import { GameStatus } from '@app/models/game-status.enum';
@@ -8,7 +9,7 @@ import { EndedCard } from '../ended-card/ended-card';
 
 @Component({
   selector: 'app-ended',
-  imports: [EndedCard],
+  imports: [EmptyState, EndedCard],
   templateUrl: './ended.html',
   styleUrl: './ended.scss',
 })

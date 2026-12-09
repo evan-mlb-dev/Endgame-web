@@ -8,9 +8,8 @@ describe('ToPlay', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ToPlay]
-    })
-    .compileComponents();
+      imports: [ToPlay],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(ToPlay);
     component = fixture.componentInstance;

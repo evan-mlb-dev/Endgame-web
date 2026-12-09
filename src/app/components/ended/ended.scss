@@ -93,11 +93,6 @@
   gap: 20px;
 }
 
-.trophies-empty {
-  grid-column: 1 / -1;
-  text-align: center;
-}
-
 @media (width <= 700px) {
   .trophies-stats {
     grid-template-columns: repeat(var(--stats, 2), minmax(0, 1fr));
