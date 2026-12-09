@@ -29,6 +29,14 @@
   --shadow-card: 0 10px 30px rgb(0 0 0 / 35%);
   --shadow-color: rgb(0 0 0 / 40%);
 
+  /* Button theme - Explore */
+  --btn-explore-bg: #0b6e99;
+  --btn-explore-hover-bg: #38bdf8;
+  --btn-explore-text: #38bdf8;
+  --btn-explore-border: #074a68;
+  --btn-explore-glow: rgb(56 189 248 / 30%);
+  --btn-explore-glow-hover: rgb(56 189 248 / 60%);
+
   /* Button theme - To Play */
   --btn-toplay-bg: #493dbd;
   --btn-toplay-hover-bg: #7869ff;
@@ -83,6 +91,14 @@
     --fill-soft: rgb(15 23 42 / 8%);
     --shadow-card: 0 8px 24px rgb(15 23 42 / 10%);
     --shadow-color: rgb(15 23 42 / 15%);
+
+    /* Button theme - Explore */
+    --btn-explore-bg: #0b6e99;
+    --btn-explore-hover-bg: #38bdf8;
+    --btn-explore-text: #d4f1ff;
+    --btn-explore-border: #074a68;
+    --btn-explore-glow: rgb(56 189 248 / 30%);
+    --btn-explore-glow-hover: rgb(56 189 248 / 60%);
 
     /* Button theme - To Play */
     --btn-toplay-bg: #493dbd;

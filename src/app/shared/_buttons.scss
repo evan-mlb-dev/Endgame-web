@@ -91,6 +91,15 @@
   /* ==========================================================================
    THEMES
    ========================================================================== */
+  &.blue {
+    --btn-bg-color: var(--btn-explore-bg);
+    --btn-hover-bg: var(--btn-explore-hover-bg);
+    --btn-text-color: var(--btn-explore-text);
+    --btn-border-color: var(--btn-explore-border);
+    --btn-glow-color: var(--btn-explore-glow);
+    --btn-glow-hover: var(--btn-explore-glow-hover);
+  }
+
   &.purple {
     --btn-bg-color: var(--btn-toplay-bg);
     --btn-hover-bg: var(--btn-toplay-hover-bg);

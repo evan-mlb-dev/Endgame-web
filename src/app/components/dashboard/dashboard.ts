@@ -1,12 +1,19 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject, OnDestroy, OnInit, signal } from '@angular/core';
+import {
+  Component,
+  computed,
+  inject,
+  OnDestroy,
+  OnInit,
+  signal,
+} from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { GameStatusCounts } from '@app/models/game-status.enum';
 import { AuthService } from '@app/services/authService';
 import { UniverseService } from '@app/services/universeService';
 import { UserGameService } from '@app/services/userGameService';
-import { map, Subscription } from 'rxjs';
+import { filter, map, Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-dashboard',
@@ -37,6 +44,22 @@ export class Dashboard implements OnInit, OnDestroy {
     this.route.queryParamMap.pipe(map((params) => params.get('status'))),
     { requireSync: true },
   );
+
+  private path = toSignal(
+    this.router.events.pipe(
+      filter((event): event is NavigationEnd => event instanceof NavigationEnd),
+      map((event) => event.urlAfterRedirects.split(/[?#]/)[0]),
+    ),
+    { initialValue: this.router.url.split(/[?#]/)[0] },
+  );
+
+  public isExplore = computed(
+    () => this.path() === this.universe.config().explorePath,
+  );
+
+  navigateToExplore(): void {
+    this.router.navigate([this.universe.config().explorePath]);
+  }
 
   navigateToStatus(status: string): void {
     this.triggerAnimation(status);

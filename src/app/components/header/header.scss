@@ -6,6 +6,7 @@
 
   box-sizing: border-box;
   width: 100%;
+  padding-top: 10px;
 
   background-color: var(--bg-surface);
 
@@ -17,16 +18,8 @@
       flex: 1 1 0;
       gap: 14px;
       align-items: center;
+
       padding-left: 20px;
-    }
-
-    .main-nav-container {
-      flex: 2 1 0;
-      align-items: center;
-      justify-content: center;
-
-      margin-left: 10px;
-      padding-top: 10px;
     }
 
     .nav-modules-container {
@@ -54,7 +47,7 @@
 
 .switch-wide {
   position: absolute;
-  top: calc(100% + 33px);
+  top: calc(100% + 17px);
   left: 50%;
   transform: translateX(calc(-50% - 8px));
 }

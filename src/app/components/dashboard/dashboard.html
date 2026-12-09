@@ -7,11 +7,29 @@
     >
       <button
         type="button"
+        class="button-raised blue"
+        [class.active]="isExplore()"
+        [class.initial-animation]="animatedStatus() === null"
+        style="--i: 0"
+        (click)="navigateToExplore()"
+      >
+        <span class="material-symbols-outlined">explore</span>
+        <div class="dashboard-item-text">EXPLORE</div>
+      </button>
+    </div>
+
+    <div
+      class="dashboard-item-container"
+      [class.initial-animation]="animatedStatus() === null"
+      style="--i: 1"
+    >
+      <button
+        type="button"
         class="button-raised purple"
         [class.active]="status() === 'TO_PLAY'"
         [class.initial-animation]="animatedStatus() === null"
         [class.animated]="animatedStatus() === 'TO_PLAY'"
-        style="--i: 0"
+        style="--i: 1"
         (click)="navigateToStatus('TO_PLAY')"
       >
         <span class="material-symbols-outlined">calendar_add_on</span>
@@ -27,7 +45,7 @@
     <div
       class="dashboard-item-container"
       [class.initial-animation]="animatedStatus() === null"
-      style="--i: 1"
+      style="--i: 2"
     >
       <button
         type="button"
@@ -35,7 +53,7 @@
         [class.active]="status() === 'PLAYING'"
         [class.initial-animation]="animatedStatus() === null"
         [class.animated]="animatedStatus() === 'PLAYING'"
-        style="--i: 1"
+        style="--i: 2"
         (click)="navigateToStatus('PLAYING')"
       >
         <span class="material-symbols-outlined">{{
@@ -53,7 +71,7 @@
     <div
       class="dashboard-item-container"
       [class.initial-animation]="animatedStatus() === null"
-      style="--i: 2"
+      style="--i: 3"
     >
       <button
         type="button"
@@ -61,7 +79,7 @@
         [class.active]="status() === 'COMPLETED'"
         [class.initial-animation]="animatedStatus() === null"
         [class.animated]="animatedStatus() === 'COMPLETED'"
-        style="--i: 2"
+        style="--i: 3"
         (click)="navigateToStatus('COMPLETED')"
       >
         <span class="material-symbols-outlined">check_box</span>
