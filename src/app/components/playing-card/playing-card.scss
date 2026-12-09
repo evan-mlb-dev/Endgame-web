@@ -71,6 +71,7 @@
 }
 
 .playing-card-body {
+  container: card-body / inline-size;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -270,7 +271,7 @@
 
 .playing-card-actions {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 10px;
   margin-top: auto;
 }
@@ -279,6 +280,7 @@
   cursor: pointer;
 
   display: flex;
+  flex-shrink: 0;
   gap: 6px;
   align-items: center;
 
@@ -290,6 +292,7 @@
   font-size: 1rem;
   font-weight: 700;
   color: #fff;
+  white-space: nowrap;
 
   transition:
     transform 0.15s ease,
@@ -348,6 +351,33 @@
       color: #fff;
       background: #b3263e;
     }
+  }
+}
+
+@container card-body (width < 400px) {
+  .playing-card-actions {
+    gap: 6px;
+  }
+
+  .playing-card-action {
+    gap: 4px;
+    padding: 6px 9px;
+    font-size: 0.9rem;
+
+    .material-symbols-outlined {
+      font-size: 18px;
+    }
+
+    &.icon,
+    &.remove {
+      padding: 6px 7px;
+    }
+  }
+}
+
+@container card-body (width < 300px) {
+  .playing-card-action .action-label {
+    display: none;
   }
 }
 

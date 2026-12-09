@@ -118,31 +118,34 @@
         <button
           type="button"
           class="playing-card-action resume"
+          title="Resume"
           [disabled]="busy()"
           (click)="moveTo.emit(GameStatus.PLAYING)"
         >
           <span class="material-symbols-outlined">play_arrow</span>
-          <span>Resume</span>
+          <span class="action-label">Resume</span>
         </button>
       } @else {
         <button
           type="button"
           class="playing-card-action to-play"
+          [title]="universe.config().toPlay"
           [disabled]="busy()"
           (click)="moveTo.emit(GameStatus.TO_PLAY)"
         >
           <span class="material-symbols-outlined">calendar_add_on</span>
-          <span>{{ universe.config().toPlay }}</span>
+          <span class="action-label">{{ universe.config().toPlay }}</span>
         </button>
       }
       <button
         type="button"
         class="playing-card-action ended"
+        title="Ended"
         [disabled]="busy()"
         (click)="moveTo.emit(GameStatus.COMPLETED)"
       >
         <span class="material-symbols-outlined">check_box</span>
-        <span>Ended</span>
+        <span class="action-label">Ended</span>
       </button>
       @if (!paused()) {
         <button
