@@ -12,6 +12,7 @@ import {
   ViewChild,
 } from '@angular/core';
 import { ExploreSort, GameFilters } from '@app/models/game-filters';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { map, Observable, shareReplay } from 'rxjs';
 import { Game } from '../../models/game';
 import { GameService } from '../../services/gameService';
@@ -62,6 +63,26 @@ export class GameList implements OnInit, AfterViewInit {
   idBeingDeleted = signal<number | null>(null);
   cardSize = signal<CardSize>('large');
   isScrolled = signal<boolean>(false);
+
+  private userLists = toSignal(this.userGameService.userGames$, {
+    initialValue: {},
+  });
+
+  private listedIds = computed(
+    () =>
+      new Set(
+        Object.values(this.userLists())
+          .flat()
+          .map((userGame) => userGame?.gameId)
+          .filter((id): id is number => id != null),
+      ),
+  );
+
+  visibleGames = computed(() => {
+    if (this.search().length > 0) return this.games();
+    const listed = this.listedIds();
+    return this.games().filter((game) => !listed.has(game.id));
+  });
 
   exploreMode = computed(
     () =>
@@ -149,18 +170,14 @@ export class GameList implements OnInit, AfterViewInit {
   private requestPage(page: number): Observable<PageResult> {
     if (!this.exploreMode()) {
       return this.gameService.get50Games().pipe(
-        map((data) => {
-          const listed = this.userGameService.listedGameIds();
-          return {
-            games: data
-              .map((gameData) => new Game(gameData))
-              .filter((game) => !listed.has(game.id))
-              .sort((a, b) => b.rating - a.rating),
-            page,
-            hasNext: data.length > 0,
-            total: null,
-          };
-        }),
+        map((data) => ({
+          games: data
+            .map((gameData) => new Game(gameData))
+            .sort((a, b) => b.rating - a.rating),
+          page,
+          hasNext: data.length > 0,
+          total: null,
+        })),
       );
     }
     return this.gameService

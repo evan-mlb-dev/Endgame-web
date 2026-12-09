@@ -171,15 +171,6 @@ export class UserGameService {
       .map((game) => String(game.gameId));
   }
 
-  listedGameIds(): Set<number> {
-    return new Set(
-      Object.values(this.userGamesSubject.value)
-        .flat()
-        .map((game) => game?.gameId)
-        .filter((id): id is number => id != null),
-    );
-  }
-
   getUserGames(status?: GameStatus | null): Observable<UserGamesMap> {
     let params = new HttpParams();
     if (status) {
