@@ -62,6 +62,7 @@ export abstract class BaseBacklogList {
       error: (err) => {
         console.error('Error, cant save order', err);
         override.set(previousOrder);
+        this.userGameService.refreshUserGames();
       },
     });
   }

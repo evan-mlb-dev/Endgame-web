@@ -223,6 +223,21 @@ export class UserGameService {
   }
 
   reorderUserGames(gameIds: number[]): Observable<void> {
+    this.applyLocalOrder(gameIds);
     return this.http.put<void>(`${this.BASE_URL}/order`, { gameIds });
+  }
+
+  private applyLocalOrder(gameIds: number[]): void {
+    const positions = new Map(gameIds.map((gameId, index) => [gameId, index]));
+    const current = this.userGamesSubject.value;
+    const next: Partial<Record<GameStatus, UserGame[]>> = {};
+    for (const [status, userGames] of Object.entries(current)) {
+      next[status as GameStatus] = (userGames ?? []).map((userGame) =>
+        positions.has(userGame.gameId)
+          ? { ...userGame, position: positions.get(userGame.gameId) }
+          : userGame,
+      );
+    }
+    this.userGamesSubject.next(next);
   }
 }
